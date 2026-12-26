@@ -272,10 +272,18 @@ class AnalyzeInstallStateUseCase {
                 pending = pending,
                 systemSdkInt = systemSdkInt,
             )
-            // Only suppress split permissions that the pending manifest still
-            // implies. Installed implicit flags must not hide a removal after
-            // the source permission is dropped.
-            val removed = (installed - pending - implicit).sorted()
+            // Suppress split permissions that the pending manifest still implies.
+            // Known generated splits are reported when their source is dropped,
+            // even if the platform previously marked them implicit. Other
+            // platform-implicit permissions stay suppressed when the local split
+            // table cannot evaluate them, including unknown SDK metadata.
+            val sdkUnknown = entityToInstall.targetSdk?.toIntOrNull() == null &&
+                entityToInstall.minSdk?.toIntOrNull() == null
+            val retainedImplicit = when {
+                sdkUnknown -> oldInfo.implicitPermissions.toSet()
+                else -> oldInfo.implicitPermissions.toSet() - KNOWN_GENERATED_SPLIT_PERMISSIONS
+            }
+            val removed = (installed - pending - implicit - retainedImplicit).sorted()
             if (added.isNotEmpty() || removed.isNotEmpty()) {
                 notices.add(
                     InstallNotice.PermissionChanges(
@@ -362,6 +370,9 @@ class AnalyzeInstallStateUseCase {
     )
 
     private companion object {
+        val KNOWN_GENERATED_SPLIT_PERMISSIONS: Set<String>
+            get() = SPLIT_PERMISSIONS.flatMap { it.generated }.toSet()
+
         val SPLIT_PERMISSIONS = listOf(
             SplitPermissionRule(
                 "android.permission.ACCESS_FINE_LOCATION",

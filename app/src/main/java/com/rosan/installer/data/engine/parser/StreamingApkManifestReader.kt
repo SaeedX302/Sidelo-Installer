@@ -13,6 +13,8 @@ import java.util.zip.ZipInputStream
 
 internal const val MAX_STREAMING_MANIFEST_BYTES = 4 * 1024 * 1024
 internal const val MAX_STREAMING_MANIFEST_PREFIX_BYTES = 32 * 1024 * 1024L
+internal const val MAX_NESTED_APK_SCAN_ENTRIES = 8192
+internal const val MAX_NESTED_APK_SCAN_BYTES = 256L * 1024 * 1024
 
 /** Stop after the manifest; do not drain the base APK or download later entries. */
 internal fun readStreamingApkManifest(
@@ -49,17 +51,44 @@ internal data class NestedApkMetadata(
 internal fun scanNestedApkMetadata(
     input: InputStream,
     maxManifestBytes: Int = MAX_STREAMING_MANIFEST_BYTES,
+    maxEntries: Int = MAX_NESTED_APK_SCAN_ENTRIES,
+    maxUncompressedBytes: Long = MAX_NESTED_APK_SCAN_BYTES,
 ): NestedApkMetadata {
     var manifestBytes: ByteArray? = null
-    val entries = mutableListOf<Pair<String, Boolean>>()
+    val architectures = mutableSetOf<Architecture>()
+    var entryCount = 0
+    var uncompressedBytes = 0L
+    val buffer = ByteArray(16 * 1024)
     ZipInputStream(input).use { zip ->
         var entry = zip.nextEntry
         while (entry != null) {
+            entryCount += 1
+            if (entryCount > maxEntries) {
+                throw IOException("Nested APK exceeds the streaming entry scan budget")
+            }
             val name = entry.name
             val isDirectory = entry.isDirectory || name.endsWith("/")
-            entries += name to isDirectory
+            if (!isDirectory) {
+                architectureFromNativeLibraryName(name)?.let(architectures::add)
+            }
             if (!isDirectory && name == "AndroidManifest.xml") {
+                if (manifestBytes != null) {
+                    throw IOException("Nested APK has more than one AndroidManifest.xml")
+                }
                 manifestBytes = readBoundedManifest(zip, maxManifestBytes)
+                uncompressedBytes += manifestBytes.size
+            } else {
+                while (true) {
+                    val count = zip.read(buffer)
+                    if (count < 0) break
+                    uncompressedBytes += count
+                    if (uncompressedBytes > maxUncompressedBytes) {
+                        throw IOException("Nested APK exceeds the streaming scan budget")
+                    }
+                }
+            }
+            if (uncompressedBytes > maxUncompressedBytes) {
+                throw IOException("Nested APK exceeds the streaming scan budget")
             }
             zip.closeEntry()
             entry = zip.nextEntry
@@ -67,8 +96,13 @@ internal fun scanNestedApkMetadata(
     }
     return NestedApkMetadata(
         manifestBytes = manifestBytes ?: throw IOException("Base APK has no AndroidManifest.xml"),
-        architectures = analyseApkArchitectureNames(entries),
+        architectures = architectures,
     )
+}
+
+private fun architectureFromNativeLibraryName(name: String): Architecture? {
+    if (!name.startsWith("lib/") || !name.endsWith(".so") || name.count { it == '/' } < 2) return null
+    return Architecture.fromArchString(name.split('/')[1]).takeIf { it != Architecture.UNKNOWN }
 }
 
 /** JSON sidecars must not turn a metadata probe into an unbounded network download. */
