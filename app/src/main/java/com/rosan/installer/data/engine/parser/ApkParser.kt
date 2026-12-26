@@ -1076,15 +1076,16 @@ internal fun analyseApkArchitectures(input: InputStream): Set<Architecture> {
     return analyseApkArchitectureNames(entries)
 }
 
+internal fun architectureFromNativeLibraryName(name: String): Architecture? {
+    if (!name.startsWith("lib/") || !name.endsWith(".so") || name.count { it == '/' } < 2) return null
+    return Architecture.fromArchString(name.split('/')[1]).takeIf { it != Architecture.UNKNOWN }
+}
+
 internal fun analyseApkArchitectureNames(entries: Iterable<Pair<String, Boolean>>): Set<Architecture> {
     val apkArchs = mutableSetOf<Architecture>()
     entries.forEach { (name, isDirectory) ->
         if (isDirectory) return@forEach
-        if (name.startsWith("lib/") && name.endsWith(".so") && name.count { it == '/' } >= 2) {
-            Architecture.fromArchString(name.split('/')[1])
-                .takeIf { it != Architecture.UNKNOWN }
-                ?.let { apkArchs.add(it) }
-        }
+        architectureFromNativeLibraryName(name)?.let(apkArchs::add)
     }
     return apkArchs
 }
