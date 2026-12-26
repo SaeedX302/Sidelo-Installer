@@ -302,7 +302,7 @@ Follow nearby component patterns before inventing a new style.
 Per repository contribution policy:
 
 * English and Simplified Chinese strings are maintained by developers.
-* Other languages should go through Weblate rather than direct translation PRs.
+* Other languages should be reported through GitHub Issues or pull requests. This repository does not use the upstream Weblate project.
 
 ### When changing user-visible strings
 
@@ -413,7 +413,7 @@ Use only these top-level types unless the maintainer explicitly asks for another
 * `feat:` — new user-facing or maintainer-facing capabilities.
 * `refactor:` — code restructuring without intended behavior changes.
 * `docs:` — documentation-only changes.
-* `i18n:` — translation-only updates, especially Weblate-style changes.
+* `i18n:` — translation-only updates.
 * `fix(deps):` — dependency update commits.
 
 Subject rules:
