@@ -100,11 +100,6 @@ internal fun scanNestedApkMetadata(
     )
 }
 
-private fun architectureFromNativeLibraryName(name: String): Architecture? {
-    if (!name.startsWith("lib/") || !name.endsWith(".so") || name.count { it == '/' } < 2) return null
-    return Architecture.fromArchString(name.split('/')[1]).takeIf { it != Architecture.UNKNOWN }
-}
-
 /** JSON sidecars must not turn a metadata probe into an unbounded network download. */
 internal fun UnifiedZipFile.openContainerMetadata(entry: UnifiedZipEntry): InputStream {
     val source = file

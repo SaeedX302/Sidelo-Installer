@@ -75,11 +75,13 @@ class NestedApkMetadataScanTest {
             scanNestedApkMetadata(duplicateManifestZip().inputStream())
         }.exceptionOrNull()
         assertTrue(error is java.io.IOException)
+        assertTrue(error.message?.contains("more than one AndroidManifest.xml") == true)
     }
 
     private fun duplicateManifestZip(): ByteArray {
         fun localEntry(name: String, data: ByteArray): ByteArray {
             val nameBytes = name.toByteArray()
+            val crc = java.util.zip.CRC32().apply { update(data) }.value.toInt()
             val header = ByteBuffer.allocate(30 + nameBytes.size).order(ByteOrder.LITTLE_ENDIAN)
             header.putInt(0x04034b50)
             header.putShort(20)
@@ -87,7 +89,7 @@ class NestedApkMetadataScanTest {
             header.putShort(0)
             header.putShort(0)
             header.putShort(0)
-            header.putInt(0)
+            header.putInt(crc)
             header.putInt(data.size)
             header.putInt(data.size)
             header.putShort(nameBytes.size.toShort())

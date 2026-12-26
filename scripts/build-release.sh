@@ -29,18 +29,64 @@ fi
 read_property() {
   local key="$1"
   local file="$2"
-  sed -n "s/^[[:space:]]*${key}[[:space:]]*[=:][[:space:]]*//p" "$file" | tr -d '\r' | head -n 1
+  python3 - "$key" "$file" <<'PY'
+import sys
+key, path = sys.argv[1], sys.argv[2]
+value = None
+present = False
+with open(path, encoding="utf-8") as handle:
+    logical = ""
+    for raw in handle:
+        line = raw.rstrip("\n")
+        if line.endswith("\\") and not line.endswith("\\\\"):
+            logical += line[:-1]
+            continue
+        logical += line
+        stripped = logical.lstrip()
+        logical = ""
+        if not stripped or stripped[0] in "#!":
+            continue
+        sep = None
+        for index, char in enumerate(stripped):
+            if char in "=:":
+                sep = index
+                break
+            if char.isspace():
+                sep = index
+                break
+        if sep is None:
+            current_key, current_value = stripped, ""
+        else:
+            current_key = stripped[:sep].rstrip()
+            rest = stripped[sep:].lstrip()
+            if rest[:1] in "=:":
+                rest = rest[1:].lstrip()
+            current_value = rest
+        if current_key == key:
+            present = True
+            value = current_value
+print("1" if present else "0")
+print("" if value is None else value)
+PY
+}
+
+apply_property() {
+  local key="$1"
+  local env_name="$2"
+  local parsed present value
+  parsed="$(read_property "$key" "$ROOT/keystore.properties")"
+  present="$(printf '%s\n' "$parsed" | sed -n '1p')"
+  value="$(printf '%s\n' "$parsed" | sed -n '2p')"
+  if [[ "$present" == "1" ]]; then
+    printf -v "$env_name" '%s' "$value"
+  fi
 }
 
 if [[ -f "$ROOT/keystore.properties" ]]; then
-  storeFile="$(read_property storeFile "$ROOT/keystore.properties")"
-  storePassword="$(read_property storePassword "$ROOT/keystore.properties")"
-  keyAlias="$(read_property keyAlias "$ROOT/keystore.properties")"
-  keyPassword="$(read_property keyPassword "$ROOT/keystore.properties")"
-  KEYSTORE_FILE="${storeFile:-${KEYSTORE_FILE:-}}"
-  KEYSTORE_PASSWORD="${storePassword:-${KEYSTORE_PASSWORD:-}}"
-  KEY_ALIAS="${keyAlias:-${KEY_ALIAS:-}}"
-  KEY_PASSWORD="${keyPassword:-${KEY_PASSWORD:-}}"
+  apply_property storeFile KEYSTORE_FILE
+  apply_property storePassword KEYSTORE_PASSWORD
+  apply_property keyAlias KEY_ALIAS
+  apply_property keyPassword KEY_PASSWORD
 fi
 export KEYSTORE_FILE KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD
 
