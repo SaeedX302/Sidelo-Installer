@@ -45,13 +45,13 @@ ktlint = "1.8.0"
 composeKtlintRules = "0.6.10"
 
 [plugins]
-installerx-application = { id = "installerx.android.application" }
-installerx-library = { id = "installerx.android.library" }
-installerx-compose = { id = "installerx.android.compose" }
-installerx-compose-library = { id = "installerx.android.compose-library" }
-installerx-publication = { id = "installerx.publication" }
-installerx-test = { id = "installerx.android.test" }
-installerx-spotless = { id = "installerx.spotless" }
+sidelo-application = { id = "sidelo.android.application" }
+sidelo-library = { id = "sidelo.android.library" }
+sidelo-compose = { id = "sidelo.android.compose" }
+sidelo-compose-library = { id = "sidelo.android.compose-library" }
+sidelo-publication = { id = "sidelo.publication" }
+sidelo-test = { id = "sidelo.android.test" }
+sidelo-spotless = { id = "sidelo.spotless" }
 
 agp-lib = { id = "com.android.library", version.ref = "agp" }
 agp-app = { id = "com.android.application", version.ref = "agp" }

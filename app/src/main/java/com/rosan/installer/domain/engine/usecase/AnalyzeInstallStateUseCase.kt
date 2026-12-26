@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 package com.rosan.installer.domain.engine.usecase
 
 import com.rosan.installer.core.device.model.Architecture
@@ -272,7 +272,10 @@ class AnalyzeInstallStateUseCase {
                 pending = pending,
                 systemSdkInt = systemSdkInt,
             )
-            val removed = (installed - pending - implicit - oldInfo.implicitPermissions.toSet()).sorted()
+            // Only suppress split permissions that the pending manifest still
+            // implies. Installed implicit flags must not hide a removal after
+            // the source permission is dropped.
+            val removed = (installed - pending - implicit).sorted()
             if (added.isNotEmpty() || removed.isNotEmpty()) {
                 notices.add(
                     InstallNotice.PermissionChanges(

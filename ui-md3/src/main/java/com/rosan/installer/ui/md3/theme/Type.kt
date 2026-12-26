@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2023-2026 iamr0s, InstallerX Revived contributors
+// Copyright (C) 2023-2026 iamr0s, Sidelo contributors
 package com.rosan.installer.ui.md3.theme
 
 import androidx.compose.material3.Typography

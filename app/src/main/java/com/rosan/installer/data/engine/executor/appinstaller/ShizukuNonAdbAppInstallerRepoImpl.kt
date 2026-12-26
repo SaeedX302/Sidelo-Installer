@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 // Based on the safe-mode installation backend in vvb2060/PackageInstaller:
 // https://github.com/vvb2060/PackageInstaller
 package com.rosan.installer.data.engine.executor.appinstaller

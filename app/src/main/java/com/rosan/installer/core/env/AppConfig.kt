@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 package com.rosan.installer.core.env
 
 import com.rosan.installer.BuildConfig
@@ -12,7 +12,7 @@ object AppConfig {
         else -> Level.UNSTABLE
     }
 
-    const val OFFICIAL_PACKAGE_NAME = "com.rosan.installer.x.revived"
+    const val OFFICIAL_PACKAGE_NAME = "io.sidelo.installer"
     const val SOURCE_REPO_OWNER = "SaeedX302"
     const val SOURCE_REPO_NAME = "Sidelo-Installer"
     const val SOURCE_REPO_URL = "https://github.com/$SOURCE_REPO_OWNER/$SOURCE_REPO_NAME"

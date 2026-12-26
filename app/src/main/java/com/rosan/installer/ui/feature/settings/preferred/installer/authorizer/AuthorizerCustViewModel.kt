@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 package com.rosan.installer.ui.feature.settings.preferred.installer.authorizer
 
 import androidx.lifecycle.ViewModel

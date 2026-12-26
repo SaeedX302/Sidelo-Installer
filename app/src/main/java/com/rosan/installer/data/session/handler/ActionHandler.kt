@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2023-2026 iamr0s InstallerX Revived contributors
+// Copyright (C) 2023-2026 iamr0s, Sidelo contributors
 package com.rosan.installer.data.session.handler
 
 import android.app.Activity
@@ -1070,7 +1070,7 @@ internal fun shouldRequireInstallBiometricAuth(
 
 /**
  * Session confirmation requires biometric auth only for manual approvals of external sessions.
- * Self sessions were already authenticated when InstallerX started the install.
+ * Self sessions were already authenticated when Sidelo started the install.
  */
 internal fun shouldRequireSessionConfirmationBiometricAuth(
     granted: Boolean,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 package com.rosan.installer.domain.engine.model.source
 
 import com.rosan.installer.domain.settings.model.preferences.NetworkAppNameSource
@@ -17,7 +17,7 @@ class DataEntityInputStreamTest {
     fun `descriptor analysis and installation can use separate streams`() {
         val analysisData = "analysis".encodeToByteArray()
         val installData = "install".encodeToByteArray()
-        val file = Files.createTempFile("installerx-data-entity", ".bin")
+        val file = Files.createTempFile("sidelo-data-entity", ".bin")
         Files.write(file, analysisData)
 
         try {
@@ -41,7 +41,7 @@ class DataEntityInputStreamTest {
 
     @Test
     fun `descriptor subrange inherits pre-install analysis policies`() {
-        val file = Files.createTempFile("installerx-policy", ".bin")
+        val file = Files.createTempFile("sidelo-policy", ".bin")
         Files.write(file, byteArrayOf(1, 2))
 
         try {

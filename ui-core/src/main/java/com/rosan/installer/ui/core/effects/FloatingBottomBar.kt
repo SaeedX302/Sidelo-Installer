@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 //
 // Adapted from compose-miuix-ui example (IosLiquidGlassNavigationBar) — Apache 2.0.
 // Portions of the migration follow KernelSU commit f261dc4a3dc3f137ebbf38cd1fcbd06d2858c494.
@@ -349,7 +349,7 @@ fun <T> FloatingBottomBar(
         }
     }
 
-    // Keep the same compatibility guard as the old InstallerX implementation.
+    // Keep the same compatibility guard as the old Sidelo implementation.
     // If your InteractiveHighlight has already been made safe on older Android versions,
     // this can be simplified to KernelSU's unguarded version.
     val interactiveHighlight =

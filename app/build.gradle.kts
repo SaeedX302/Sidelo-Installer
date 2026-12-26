@@ -3,11 +3,11 @@ import com.mikepenz.aboutlibraries.plugin.DuplicateRule
 import java.util.Properties
 
 plugins {
-    alias(libs.plugins.installerx.application)
+    alias(libs.plugins.sidelo.application)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.installerx.compose)
+    alias(libs.plugins.sidelo.compose)
     alias(libs.plugins.aboutLibraries)
     alias(libs.plugins.baselineprofile)
 }
@@ -33,7 +33,7 @@ android {
     defaultConfig {
         // If you use Sidelo source code, package it into apk or other installation package format
         // Please change the applicationId to one that does not conflict with any official release.
-        applicationId = project.findProperty("APP_ID") as String? ?: "com.rosan.installer.x.revived"
+        applicationId = project.findProperty("APP_ID") as String? ?: "io.sidelo.installer"
 
         // Version control retrieved from git, with a build-plugin fallback when git is unavailable.
         versionCode = project.getGitCommitCount()

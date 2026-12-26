@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.installerx.library)
+    alias(libs.plugins.sidelo.library)
 }
 
 android {

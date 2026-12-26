@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2023-2026 iamr0s, InstallerX Revived contributors
+// Copyright (C) 2023-2026 iamr0s, Sidelo contributors
 package com.rosan.installer.core.bitmask
 
 fun Int.hasFlag(flag: Int) = (this and flag) == flag

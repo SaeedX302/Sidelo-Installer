@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 package com.rosan.installer.domain.settings.model.preferences
 
 /**
- * Define GitHub Update Channels used by InstallerX
+ * Define GitHub Update Channels used by Sidelo
  */
 enum class GithubUpdateChannel {
     OFFICIAL,

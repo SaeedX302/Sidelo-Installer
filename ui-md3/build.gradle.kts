@@ -1,9 +1,9 @@
 plugins {
-    alias(libs.plugins.installerx.compose.library)
-    alias(libs.plugins.installerx.publication)
+    alias(libs.plugins.sidelo.compose.library)
+    alias(libs.plugins.sidelo.publication)
 }
 
-installerxPublication {
+sideloPublication {
     description.set("Material 3 Expressive widgets and theme from Sidelo")
 }
 

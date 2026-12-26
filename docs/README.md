@@ -82,8 +82,32 @@ For a local debug build:
 For a PR-style test build with a separate application id:
 
 ```bash
-./gradlew assemblePreviewDebug -PAPP_ID="com.rosan.installer.x.revived.test"
+./gradlew assemblePreviewDebug -PAPP_ID="io.sidelo.installer.test"
 ```
+
+### Local stable release without GitHub Actions
+
+GitHub Actions may be unavailable. Build a signed StableRelease APK locally:
+
+1. Create `keystore.properties` in the repository root, or export `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD`.
+2. Run:
+
+```bash
+./scripts/build-release.sh 1.0.0
+```
+
+The script writes `release-out/Sidelo-Installer-online-1.0.0.apk` and `release-out/mapping-1.0.0.zip`.
+
+Publish those files with GitHub CLI:
+
+```bash
+gh release create 1.0.0 \
+  release-out/Sidelo-Installer-online-1.0.0.apk \
+  release-out/mapping-1.0.0.zip \
+  --title "Sidelo Installer 1.0.0"
+```
+
+You can also upload the same files from the GitHub Releases page.
 
 ## Common Questions
 

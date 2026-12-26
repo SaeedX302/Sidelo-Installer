@@ -1,6 +1,6 @@
 plugins {
     // Applied custom convention plugin instead of raw library plugin
-    alias(libs.plugins.installerx.library)
+    alias(libs.plugins.sidelo.library)
 }
 
 android {
