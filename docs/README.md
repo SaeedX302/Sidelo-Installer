@@ -12,7 +12,7 @@
 
 Sidelo by TSun Studio replaces limited stock or OEM package installers with a cleaner interface, broader package support, configurable installation profiles, and privileged workflows through Shizuku, Root, Dhizuku, or the system package manager mode.
 
-Documentation: [https://saeedx302.github.io/Sidelo-Installer-Website/](https://saeedx302.github.io/Sidelo-Installer-Website/)
+Documentation: [https://sidelo.tsunstudio.cv/](https://sidelo.tsunstudio.cv/)
 Repository guide: [docs/README.md](README.md)
 Source: [https://github.com/SaeedX302/Sidelo-Installer](https://github.com/SaeedX302/Sidelo-Installer)
 
