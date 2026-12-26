@@ -19,7 +19,7 @@ Sidelo 是一款现代 Android 软件包安装器。
 
 ## 文档
 
-完整用户指南、安装说明、高级选项、系统集成和 FAQ 见[文档网站](https://saeedx302.github.io/Sidelo-Installer-Website/)。仓库内说明见 [README_CN.md](README_CN.md)。
+完整用户指南、安装说明、高级选项、系统集成和 FAQ 见[文档网站](https://sidelo.tsunstudio.cv/)。仓库内说明见 [README_CN.md](README_CN.md)。
 
 ## 核心能力
 
@@ -116,7 +116,7 @@ gpr.key=YOUR_PERSONAL_ACCESS_TOKEN
 
 这是高风险高级操作。简要来说，可以在核心破解后覆盖安装 APK，也可以刷入匹配模块，或在打包 `super` / 制作 ROM 时内置匹配包。刷入或打包前必须确认包名、挂载路径和权限文件与当前 ROM 完全匹配。
 
-详见系统集成文档：https://saeedx302.github.io/Sidelo-Installer-Website/ ，或本仓库的 [README_CN.md](README_CN.md)。
+详见系统集成文档：https://sidelo.tsunstudio.cv/ ，或本仓库的 [README_CN.md](README_CN.md)。
 
 ## 本地化
 

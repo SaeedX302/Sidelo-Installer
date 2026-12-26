@@ -19,7 +19,7 @@ Sidelo は、モダンな Android パッケージインストーラーです。
 
 ## ドキュメント
 
-完全なユーザーガイド、インストール手順、高度なオプション、システム統合の注意事項、FAQ は [ドキュメントサイト](https://saeedx302.github.io/Sidelo-Installer-Website/) にあります。リポジトリ内の説明は [README_JA.md](README_JA.md) にあります。
+完全なユーザーガイド、インストール手順、高度なオプション、システム統合の注意事項、FAQ は [ドキュメントサイト](https://sidelo.tsunstudio.cv/) にあります。リポジトリ内の説明は [README_JA.md](README_JA.md) にあります。
 
 ## 主な機能
 
@@ -115,7 +115,7 @@ Issue を作成する前に、必要なログと再現情報について [CONTRI
 
 これは高リスクな上級者向けワークフローです。概要としては、Core Patch で APK を上書きする、対応モジュールをフラッシュする、または該当パッケージを `super` / ROM ビルドに組み込みます。フラッシュや組み込みの前に、ROM のパッケージ名、マウントパス、権限ファイルを確認してください。
 
-詳細はシステム統合ガイドを参照してください: https://saeedx302.github.io/Sidelo-Installer-Website/ 。リポジトリ内の説明は [README_JA.md](README_JA.md) にあります。
+詳細はシステム統合ガイドを参照してください: https://sidelo.tsunstudio.cv/ 。リポジトリ内の説明は [README_JA.md](README_JA.md) にあります。
 
 ## ローカライズ
 

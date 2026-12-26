@@ -6,6 +6,6 @@
 
 Sidelo Installer is a modern, open-source Android package installer supporting APK, APKS, APKM and XAPK files.
 
-See [docs/README.md](docs/README.md) for features, downloads, and build instructions. The documentation site is [saeedx302.github.io/Sidelo-Installer-Website](https://saeedx302.github.io/Sidelo-Installer-Website/).
+See [docs/README.md](docs/README.md) for features, downloads, and build instructions. The documentation site is [sidelo.tsunstudio.cv](https://sidelo.tsunstudio.cv/).
 
 Licensed under [GPL-3.0](LICENSE).

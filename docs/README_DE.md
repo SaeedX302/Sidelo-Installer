@@ -19,7 +19,7 @@ Er soll eingeschränkte Stock- oder OEM-Installer durch eine klarere Oberfläche
 
 ## Dokumentation
 
-Das vollständige Benutzerhandbuch, Installationsanweisungen, erweiterte Optionen, Hinweise zur Systemintegration und die FAQ stehen auf der [Dokumentationswebsite](https://saeedx302.github.io/Sidelo-Installer-Website/). Die Anleitung im Repository steht in [README_DE.md](README_DE.md).
+Das vollständige Benutzerhandbuch, Installationsanweisungen, erweiterte Optionen, Hinweise zur Systemintegration und die FAQ stehen auf der [Dokumentationswebsite](https://sidelo.tsunstudio.cv/). Die Anleitung im Repository steht in [README_DE.md](README_DE.md).
 
 ## Hauptfunktionen
 
@@ -115,7 +115,7 @@ Einige ROMs beschränken Hintergrunddienste sehr aggressiv. Setze Sidelo auf une
 
 Das ist ein risikoreicher Workflow für fortgeschrittene Nutzer. Kurz gesagt: Verwende Core Patch, um das APK zu überschreiben, flashe ein passendes Modul oder integriere das passende Paket in `super` / einen ROM-Build. Prüfe vor dem Flashen oder Packen Paketnamen, Mount-Pfad und Berechtigungsdatei deiner ROM.
 
-Siehe die Anleitung zur Systemintegration: https://saeedx302.github.io/Sidelo-Installer-Website/ oder [README_DE.md](README_DE.md) in diesem Repository.
+Siehe die Anleitung zur Systemintegration: https://sidelo.tsunstudio.cv/ oder [README_DE.md](README_DE.md) in diesem Repository.
 
 ## Lokalisierung
 
