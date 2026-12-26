@@ -91,7 +91,7 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew testUnstableDebugUnitTest testDebugUnitTest --no-configuration-cache -PAPP_ID="com.rosan.installer.x.revived.test"
+        run: ./gradlew testUnstableDebugUnitTest testDebugUnitTest --no-configuration-cache -PAPP_ID="io.sidelo.installer.test"
 
   build_for_pr:
     name: Build Preview Debug APK
@@ -128,7 +128,7 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew assemblePreviewDebug --no-configuration-cache -PAPP_ID="com.rosan.installer.x.revived.test"
+        run: ./gradlew assemblePreviewDebug --no-configuration-cache -PAPP_ID="io.sidelo.installer.test"
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v7

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 package com.rosan.installer.domain.packageupdate.usecase
 
 import com.rosan.installer.domain.history.model.InstallMethod
@@ -17,7 +17,7 @@ class RecoveredSelfUpdateHistoryFactoryTest {
     fun `recovered update uses verified package version and keeps session identity`() {
         val pending = PendingSelfUpdateHistory(
             packageName = "com.rosan.installer",
-            appLabel = "InstallerX",
+            appLabel = "Sidelo",
             oldVersionName = "1.0",
             oldVersionCode = 10L,
             newVersionName = "1.1 candidate",

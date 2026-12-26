@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.installerx.test)
+    alias(libs.plugins.sidelo.test)
     alias(libs.plugins.baselineprofile)
 }
 

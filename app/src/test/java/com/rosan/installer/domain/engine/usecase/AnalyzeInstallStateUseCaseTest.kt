@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 package com.rosan.installer.domain.engine.usecase
 
 import com.rosan.installer.core.device.model.Architecture
@@ -491,12 +491,12 @@ class AnalyzeInstallStateUseCaseTest {
     }
 
     @Test
-    fun `platform implicit installed permissions are not reported removed`() {
+    fun `implicit permission still implied by the pending manifest is not reported removed`() {
         val base = AppEntity.BaseEntity(
             packageName = "example.app", sharedUserId = null,
             data = DataEntity.FileEntity("base.apk"), versionCode = 2, versionName = "2",
-            label = "Example", icon = null, targetSdk = "36", minSdk = "28",
-            permissions = listOf("android.permission.INTERNET"),
+            label = "Example", icon = null, targetSdk = "28", minSdk = "28",
+            permissions = listOf("android.permission.ACCESS_FINE_LOCATION"),
         )
         val notices = AnalyzeInstallStateUseCase()(
             currentPackage = PackageAnalysisResult(
@@ -504,19 +504,23 @@ class AnalyzeInstallStateUseCaseTest {
                 sessionMode = SessionMode.Single,
                 appEntities = listOf(SelectInstallEntity(base, true)),
                 installedAppInfo = InstalledAppInfo(
-                    "example.app", null, "Example", 1, "1", null, 28, 36,
+                    "example.app", null, "Example", 1, "1", null, 28, 28,
                     permissions = listOf(
-                        "android.permission.INTERNET",
-                        "android.permission.VIBRATE",
+                        "android.permission.ACCESS_FINE_LOCATION",
+                        "android.permission.ACCESS_COARSE_LOCATION",
+                        "android.permission.ACCESS_BACKGROUND_LOCATION",
                     ),
-                    implicitPermissions = listOf("android.permission.VIBRATE"),
+                    implicitPermissions = listOf(
+                        "android.permission.ACCESS_COARSE_LOCATION",
+                        "android.permission.ACCESS_BACKGROUND_LOCATION",
+                    ),
                 ),
                 signatureCheckPerformed = false,
                 signatureMatchStatus = SignatureMatchStatus.MATCH,
                 identityStatus = PackageIdentityStatus.NOT_APPLICABLE,
             ),
             entityToInstall = base,
-            primaryEntity = null,
+            primaryEntity = base,
             isSplitUpdateMode = false,
             containerType = DataType.APK,
             systemArch = Architecture.ARM64,
@@ -524,6 +528,54 @@ class AnalyzeInstallStateUseCaseTest {
             checkAppSignature = false,
         ).notices.filterIsInstance<InstallNotice.PermissionChanges>()
         assertTrue(notices.isEmpty())
+    }
+
+    @Test
+    fun `implicit split permission is reported removed when its source permission is dropped`() {
+        val base = AppEntity.BaseEntity(
+            packageName = "example.app", sharedUserId = null,
+            data = DataEntity.FileEntity("base.apk"), versionCode = 2, versionName = "2",
+            label = "Example", icon = null, targetSdk = "28", minSdk = "28",
+            permissions = listOf("android.permission.INTERNET"),
+        )
+        val changes = AnalyzeInstallStateUseCase()(
+            currentPackage = PackageAnalysisResult(
+                packageName = "example.app",
+                sessionMode = SessionMode.Single,
+                appEntities = listOf(SelectInstallEntity(base, true)),
+                installedAppInfo = InstalledAppInfo(
+                    "example.app", null, "Example", 1, "1", null, 28, 28,
+                    permissions = listOf(
+                        "android.permission.INTERNET",
+                        "android.permission.ACCESS_FINE_LOCATION",
+                        "android.permission.ACCESS_COARSE_LOCATION",
+                        "android.permission.ACCESS_BACKGROUND_LOCATION",
+                    ),
+                    implicitPermissions = listOf(
+                        "android.permission.ACCESS_COARSE_LOCATION",
+                        "android.permission.ACCESS_BACKGROUND_LOCATION",
+                    ),
+                ),
+                signatureCheckPerformed = false,
+                signatureMatchStatus = SignatureMatchStatus.MATCH,
+                identityStatus = PackageIdentityStatus.NOT_APPLICABLE,
+            ),
+            entityToInstall = base,
+            primaryEntity = base,
+            isSplitUpdateMode = false,
+            containerType = DataType.APK,
+            systemArch = Architecture.ARM64,
+            systemSdkInt = 36,
+            checkAppSignature = false,
+        ).notices.filterIsInstance<InstallNotice.PermissionChanges>().single()
+        assertEquals(
+            listOf(
+                "android.permission.ACCESS_BACKGROUND_LOCATION",
+                "android.permission.ACCESS_COARSE_LOCATION",
+                "android.permission.ACCESS_FINE_LOCATION",
+            ),
+            changes.removed,
+        )
     }
 
     @Test

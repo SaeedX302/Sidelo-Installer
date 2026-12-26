@@ -89,8 +89,32 @@ gpr.key=YOUR_PERSONAL_ACCESS_TOKEN
 使用单独应用 ID 的 PR 检查构建：
 
 ```bash
-./gradlew assemblePreviewDebug -PAPP_ID="com.rosan.installer.x.revived.test"
+./gradlew assemblePreviewDebug -PAPP_ID="io.sidelo.installer.test"
 ```
+
+### 不使用 GitHub Actions 的本地稳定版构建
+
+如果 GitHub Actions 不可用，可以在本地构建已签名的 StableRelease APK：
+
+1. 在仓库根目录创建 `keystore.properties`，或导出 `KEYSTORE_FILE`、`KEYSTORE_PASSWORD`、`KEY_ALIAS` 和 `KEY_PASSWORD`。
+2. 运行：
+
+```bash
+./scripts/build-release.sh 1.0.0
+```
+
+脚本会生成 `release-out/Sidelo-Installer-online-1.0.0.apk` 和 `release-out/mapping-1.0.0.zip`。
+
+使用 GitHub CLI 发布：
+
+```bash
+gh release create 1.0.0 \
+  release-out/Sidelo-Installer-online-1.0.0.apk \
+  release-out/mapping-1.0.0.zip \
+  --title "Sidelo Installer 1.0.0"
+```
+
+也可以在 GitHub Releases 页面手动上传这两个文件。
 
 ## 常见问题
 

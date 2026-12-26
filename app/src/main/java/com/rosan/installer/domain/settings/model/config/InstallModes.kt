@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 package com.rosan.installer.domain.settings.model.config
 
 import com.rosan.installer.domain.settings.model.preferences.NetworkAppNameSource
 
 /**
- * Define Toast Modes used by InstallerX
+ * Define Toast Modes used by Sidelo
  */
 enum class ToastMode(val value: Int) {
     Disable(0),
@@ -19,7 +19,7 @@ enum class ToastMode(val value: Int) {
 }
 
 /**
- * Define Install Modes used by InstallerX
+ * Define Install Modes used by Sidelo
  */
 enum class InstallMode(val value: String) {
     Dialog("dialog"),
@@ -30,7 +30,7 @@ enum class InstallMode(val value: String) {
 }
 
 /**
- * Define Installer Modes used by InstallerX
+ * Define Installer Modes used by Sidelo
  */
 enum class InstallerMode(val value: Int) {
     Self(0),
@@ -39,7 +39,7 @@ enum class InstallerMode(val value: Int) {
 }
 
 /**
- * Define Install Requester Modes used by InstallerX
+ * Define Install Requester Modes used by Sidelo
  */
 enum class InstallRequesterMode(val value: Int) {
     Disable(0),
@@ -48,7 +48,7 @@ enum class InstallRequesterMode(val value: Int) {
 }
 
 /**
- * Define Dexopt Modes used by InstallerX
+ * Define Dexopt Modes used by Sidelo
  * Sync with Android's Dexopt Mode
  */
 enum class DexoptMode(val value: String) {
@@ -150,7 +150,7 @@ enum class PackageSource(val value: Int) {
 }
 
 /**
- * Define Biometric Auth Modes used by InstallerX
+ * Define Biometric Auth Modes used by Sidelo
  */
 enum class BiometricAuthMode(val value: String) {
     Disable("disable"),

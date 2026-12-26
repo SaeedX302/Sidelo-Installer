@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 22026 InstallerX Revived contributors
+// Copyright (C) 22026 Sidelo contributors
 package com.rosan.installer.ui.feature.settings.preferred.installer.notification
 
 sealed interface NotificationSettingsAction {

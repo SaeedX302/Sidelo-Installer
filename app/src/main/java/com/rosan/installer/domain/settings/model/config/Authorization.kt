@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 package com.rosan.installer.domain.settings.model.config
 
 import androidx.annotation.StringRes
 import com.rosan.installer.R
 
 /**
- * Define Authorizers used by InstallerX
+ * Define Authorizers used by Sidelo
  */
 enum class Authorizer(val value: String, @field:StringRes val displayNameRes: Int) {
     Global("global", R.string.config_authorizer_global),

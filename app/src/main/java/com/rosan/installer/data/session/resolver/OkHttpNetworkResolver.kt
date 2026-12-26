@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 package com.rosan.installer.data.session.resolver
 
 import android.content.Context
@@ -312,7 +312,7 @@ class OkHttpNetworkResolver(
 
     private fun createProxyDescriptor(rangeCache: SeekableBlockCache, contentLength: Long): DataEntity.OwnedFileDescriptor {
         val storageManager = context.getSystemService(StorageManager::class.java)
-        val thread = HandlerThread("InstallerX-HTTP-range").apply { start() }
+        val thread = HandlerThread("Sidelo-HTTP-range").apply { start() }
         val callback = HttpRangeProxyCallback(rangeCache, contentLength) {
             thread.quitSafely()
         }

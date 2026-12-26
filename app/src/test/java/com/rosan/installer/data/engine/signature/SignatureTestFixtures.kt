@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 package com.rosan.installer.data.engine.signature
 
 import com.android.apksig.ApkSigner
@@ -53,7 +53,7 @@ internal object SignatureTestFixtures {
         val keys = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()
         // SHA256withRSA AlgorithmIdentifier, including its NULL parameters.
         val algorithm = der(0x30, der(0x06, byteArrayOf(0x2a, 0x86.toByte(), 0x48, 0x86.toByte(), 0xf7.toByte(), 0x0d, 1, 1, 0x0b)), der(0x05))
-        val subject = X500Principal("CN=InstallerX test $name").encoded
+        val subject = X500Principal("CN=Sidelo test $name").encoded
         val validity = der(0x30, der(0x17, "000101000000Z".toByteArray()), der(0x18, "21000101000000Z".toByteArray()))
         // A v1 self-signed X.509 certificate needs no extensions or provider-specific APIs.
         val body = der(0x30, der(0x02, byteArrayOf(1)), algorithm, subject, validity, subject, keys.public.encoded)

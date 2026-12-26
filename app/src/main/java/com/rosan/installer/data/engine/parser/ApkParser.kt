@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 package com.rosan.installer.data.engine.parser
 
 import android.annotation.SuppressLint
@@ -320,33 +320,8 @@ class ApkParser(
                         parseManifestBytes(bytes, entryData, metadataExtra, apk) as? AppEntity.BaseEntity
                     }
 
-                else -> {
-                    val tempFile = File.createTempFile(
-                        "anl_meta_${UUID.randomUUID()}",
-                        ".apk",
-                        File(extra.cacheDirectory),
-                    )
-                    try {
-                        zipFile.openEntry(entry).use { input ->
-                            tempFile.outputStream().use { output ->
-                                input.copyTo(output, ANALYSIS_COPY_BUFFER_SIZE)
-                            }
-                        }
-                        unifiedZipFileProvider.open(DataEntity.FileEntity(tempFile.absolutePath)).use { apk ->
-                            val manifest = apk.getEntry("AndroidManifest.xml")
-                                ?: throw IOException("Base APK has no AndroidManifest.xml")
-                            val bytes = apk.openEntry(manifest).use { readBoundedManifest(it) }
-                            parseManifestBytes(
-                                bytes,
-                                DataEntity.FileEntity(tempFile.absolutePath),
-                                metadataExtra,
-                                apk,
-                            ) as? AppEntity.BaseEntity
-                        }
-                    } finally {
-                        tempFile.delete()
-                    }
-                }
+                else -> parseStreamedArchiveEntryMetadata(zipFile, entry, entryData, metadataExtra)
+                    ?: parseCachedArchiveEntryMetadata(zipFile, entry, extra, metadataExtra)
             }
         } catch (e: CancellationException) {
             throw e
@@ -388,11 +363,80 @@ class ApkParser(
         throw DescriptorAnalysisUnsupportedException(parent, error)
     }
 
+    private fun parseStreamedArchiveEntryMetadata(
+        zipFile: UnifiedZipFile,
+        entry: UnifiedZipEntry,
+        entryData: DataEntity,
+        extra: AnalyseExtraEntity,
+    ): AppEntity.BaseEntity? = try {
+        zipFile.openEntry(entry).use { input ->
+            val scanned = scanNestedApkMetadata(input)
+            parseManifestBytes(
+                scanned.manifestBytes,
+                entryData,
+                extra,
+                archive = null,
+                architectures = scanned.architectures,
+            ) as? AppEntity.BaseEntity
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Timber.d(e, "ApkParser: Streaming base metadata scan failed for ${entry.name}")
+        null
+    }
+
+    private fun parseCachedArchiveEntryMetadata(
+        zipFile: UnifiedZipFile,
+        entry: UnifiedZipEntry,
+        extra: AnalyseExtraEntity,
+        metadataExtra: AnalyseExtraEntity,
+    ): AppEntity.BaseEntity? {
+        val cacheDirectory = File(extra.cacheDirectory)
+        if (!cacheDirectory.exists() && !cacheDirectory.mkdirs()) {
+            Timber.w("ApkParser: Unable to create base metadata cache directory: ${extra.cacheDirectory}")
+            return null
+        }
+        val tempFile = File.createTempFile(
+            "anl_meta_${UUID.randomUUID()}",
+            ".apk",
+            cacheDirectory,
+        )
+        return try {
+            zipFile.openEntry(entry).use { input ->
+                tempFile.outputStream().use { output ->
+                    input.copyTo(output, ANALYSIS_COPY_BUFFER_SIZE)
+                }
+            }
+            unifiedZipFileProvider.open(DataEntity.FileEntity(tempFile.absolutePath)).use { apk ->
+                val manifest = apk.getEntry("AndroidManifest.xml")
+                    ?: throw IOException("Base APK has no AndroidManifest.xml")
+                val bytes = apk.openEntry(manifest).use { readBoundedManifest(it) }
+                parseManifestBytes(
+                    bytes,
+                    DataEntity.FileEntity(tempFile.absolutePath),
+                    metadataExtra,
+                    apk,
+                ) as? AppEntity.BaseEntity
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Timber.w(e, "ApkParser: Cached base metadata analysis failed for ${entry.name}")
+            null
+        } finally {
+            if (!tempFile.delete() && tempFile.exists()) {
+                Timber.w("ApkParser: Failed to delete base metadata temp file: ${tempFile.path}")
+            }
+        }
+    }
+
     private fun parseManifestBytes(
         bytes: ByteArray,
         data: DataEntity,
         extra: AnalyseExtraEntity,
         archive: UnifiedZipFile?,
+        architectures: Set<Architecture>? = archive?.let { analyseArchitectures(it) },
     ): AppEntity {
         val xmlBlockClass = Class.forName("android.content.res.XmlBlock")
         val constructor = reflect.getDeclaredConstructor(xmlBlockClass, ByteArray::class.java)
@@ -408,7 +452,7 @@ class ApkParser(
                 path = data.toString(),
                 data = data,
                 extra = extra,
-                architectures = archive?.let { analyseArchitectures(it) },
+                architectures = architectures,
             )
         }
     }

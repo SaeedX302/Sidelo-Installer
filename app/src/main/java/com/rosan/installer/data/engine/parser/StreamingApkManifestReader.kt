@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 // Manifest-first streaming follows vvb2060/PackageInstaller's ZipParser.
 package com.rosan.installer.data.engine.parser
 
+import com.rosan.installer.core.device.model.Architecture
 import com.rosan.installer.domain.engine.exception.DescriptorAnalysisUnsupportedException
 import com.rosan.installer.domain.engine.model.source.DataEntity
 import java.io.ByteArrayOutputStream
@@ -35,6 +36,40 @@ internal fun readStreamingApkManifest(
 }
 
 internal fun readBoundedManifest(input: InputStream, maxBytes: Int = MAX_STREAMING_MANIFEST_BYTES): ByteArray = readBoundedArchiveEntry(input, maxBytes, "AndroidManifest.xml")
+
+internal data class NestedApkMetadata(
+    val manifestBytes: ByteArray,
+    val architectures: Set<Architecture>,
+)
+
+/**
+ * Reads a nested base APK as a stream: capture AndroidManifest.xml and scan
+ * native library entry names under lib/ without writing the APK to a temp file.
+ */
+internal fun scanNestedApkMetadata(
+    input: InputStream,
+    maxManifestBytes: Int = MAX_STREAMING_MANIFEST_BYTES,
+): NestedApkMetadata {
+    var manifestBytes: ByteArray? = null
+    val entries = mutableListOf<Pair<String, Boolean>>()
+    ZipInputStream(input).use { zip ->
+        var entry = zip.nextEntry
+        while (entry != null) {
+            val name = entry.name
+            val isDirectory = entry.isDirectory || name.endsWith("/")
+            entries += name to isDirectory
+            if (!isDirectory && name == "AndroidManifest.xml") {
+                manifestBytes = readBoundedManifest(zip, maxManifestBytes)
+            }
+            zip.closeEntry()
+            entry = zip.nextEntry
+        }
+    }
+    return NestedApkMetadata(
+        manifestBytes = manifestBytes ?: throw IOException("Base APK has no AndroidManifest.xml"),
+        architectures = analyseApkArchitectureNames(entries),
+    )
+}
 
 /** JSON sidecars must not turn a metadata probe into an unbounded network download. */
 internal fun UnifiedZipFile.openContainerMetadata(entry: UnifiedZipEntry): InputStream {

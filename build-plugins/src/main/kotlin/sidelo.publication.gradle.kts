@@ -4,7 +4,7 @@ plugins {
     `maven-publish`
 }
 
-val publicationExt = extensions.create<InstallerxPublicationExtension>("installerxPublication")
+val publicationExt = extensions.create<SideloPublicationExtension>("sideloPublication")
 val publicationVersion = providers.gradleProperty("UI_COMPONENTS_VERSION").orElse("0.1.0-SNAPSHOT")
 val projectUrl = "https://github.com/SaeedX302/Sidelo-Installer"
 

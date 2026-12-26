@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 package com.rosan.installer.data.updater.repository
 
 import com.rosan.installer.core.device.model.Level
@@ -144,6 +144,6 @@ class OnlineUpdatePolicyTest {
     private fun asset(name: String, url: String = "https://github.com/example/$name") = GithubAsset(name = name, browserDownloadUrl = url)
 
     private companion object {
-        const val OFFICIAL_PACKAGE = "com.rosan.installer.x.revived"
+        const val OFFICIAL_PACKAGE = "io.sidelo.installer"
     }
 }

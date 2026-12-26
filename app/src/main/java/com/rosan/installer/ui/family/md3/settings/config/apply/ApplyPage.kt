@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2025-2026 InstallerX Revived contributors
+// Copyright (C) 2025-2026 Sidelo contributors
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.rosan.installer.ui.family.md3.settings.config.apply

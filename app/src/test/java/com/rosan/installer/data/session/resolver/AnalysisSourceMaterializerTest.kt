@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 InstallerX Revived contributors
+// Copyright (C) 2026 Sidelo contributors
 package com.rosan.installer.data.session.resolver
 
 import com.rosan.installer.domain.engine.exception.AnalyseException
@@ -25,8 +25,8 @@ class AnalysisSourceMaterializerTest {
     fun `materialization replaces top-level source and uses install stream`() = runTest {
         val analysisBytes = byteArrayOf(1, 2, 3, 4)
         val installBytes = byteArrayOf(5, 6, 7, 8)
-        val analysisFile = Files.createTempFile("installerx-analysis", ".apk")
-        val cacheDirectory = Files.createTempDirectory("installerx-materialized")
+        val analysisFile = Files.createTempFile("sidelo-analysis", ".apk")
+        val cacheDirectory = Files.createTempDirectory("sidelo-materialized")
         Files.write(analysisFile, analysisBytes)
 
         try {
@@ -65,8 +65,8 @@ class AnalysisSourceMaterializerTest {
 
     @Test
     fun `disallowed source is never materialized`() = runTest {
-        val sourceFile = Files.createTempFile("installerx-low-storage", ".apk")
-        val cacheDirectory = Files.createTempDirectory("installerx-materialized")
+        val sourceFile = Files.createTempFile("sidelo-low-storage", ".apk")
+        val cacheDirectory = Files.createTempDirectory("sidelo-materialized")
         Files.write(sourceFile, byteArrayOf(1))
 
         try {
@@ -95,8 +95,8 @@ class AnalysisSourceMaterializerTest {
 
     @Test
     fun `failed materialization removes the partial file`() = runTest {
-        val sourceFile = Files.createTempFile("installerx-analysis", ".apk")
-        val cacheDirectory = Files.createTempDirectory("installerx-materialized")
+        val sourceFile = Files.createTempFile("sidelo-analysis", ".apk")
+        val cacheDirectory = Files.createTempDirectory("sidelo-materialized")
         Files.write(sourceFile, byteArrayOf(1, 2))
 
         try {
