@@ -19,7 +19,7 @@ Está diseñado para reemplazar instaladores stock u OEM limitados con una inter
 
 ## Documentación
 
-La guía de usuario completa, instrucciones de instalación, opciones avanzadas, notas de integración del sistema y FAQ están en el [sitio de documentación](https://saeedx302.github.io/Sidelo-Installer-Website/).
+La guía de usuario completa, instrucciones de instalación, opciones avanzadas, notas de integración del sistema y FAQ están en el [sitio de documentación](https://saeedx302.github.io/Sidelo-Installer-Website/). La guía del repositorio está en [README_ES.md](README_ES.md).
 
 ## Capacidades principales
 
@@ -115,7 +115,7 @@ Algunas ROM restringen agresivamente los servicios en segundo plano. Configura S
 
 Es un flujo avanzado de alto riesgo. En resumen: usa Core Patch para sobrescribir el APK, flashea un módulo compatible o integra el paquete correspondiente en `super` / una compilación de ROM. Antes de flashear o empaquetar, verifica el nombre de paquete, la ruta de montaje y el archivo de permisos de tu ROM.
 
-Consulta la guía de integración del sistema: https://saeedx302.github.io/Sidelo-Installer-Website/
+Consulta la guía de integración del sistema: https://saeedx302.github.io/Sidelo-Installer-Website/ o [README_ES.md](README_ES.md) en este repositorio.
 
 ## Localización
 
