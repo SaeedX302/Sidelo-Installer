@@ -2,8 +2,6 @@
 
 **Sidelo by TSun Studio** · Install. Manage. Control.
 
-Based on InstallerX Revived.
-
 [English](README.md) | [简体中文](README_CN.md) | [Español](README_ES.md) | [日本語](README_JA.md) | **Deutsch**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
@@ -15,13 +13,13 @@ Based on InstallerX Revived.
 
 Du suchst nach einem besseren App-Installer? Probiere **Sidelo**.
 
-Sidelo ist ein moderner Android-Paketinstaller und basiert auf InstallerX Revived und setzt das ursprüngliche [InstallerX](https://github.com/iamr0s/InstallerX)-Projekt fort.
+Sidelo ist ein moderner Android-Paketinstaller.
 
 Er soll eingeschränkte Stock- oder OEM-Installer durch eine klarere Oberfläche, breitere Paketunterstützung, konfigurierbare Installationsprofile und privilegierte Workflows über Shizuku, Root, Dhizuku oder den Systeminstaller-Modus ersetzen.
 
 ## Dokumentation
 
-Das vollständige Benutzerhandbuch, Installationsanweisungen, erweiterte Optionen, Hinweise zur Systemintegration und die FAQ werden auf der [README](https://github.com/SaeedX302/Sidelo-Installer/blob/main/docs/README.md) gepflegt.
+Das vollständige Benutzerhandbuch, Installationsanweisungen, erweiterte Optionen, Hinweise zur Systemintegration und die FAQ stehen auf der [Dokumentationswebsite](https://saeedx302.github.io/Sidelo-Installer-Website/).
 
 ## Hauptfunktionen
 
@@ -117,17 +115,17 @@ Einige ROMs beschränken Hintergrunddienste sehr aggressiv. Setze Sidelo auf une
 
 Das ist ein risikoreicher Workflow für fortgeschrittene Nutzer. Kurz gesagt: Verwende Core Patch, um das APK zu überschreiben, flashe ein passendes Modul oder integriere das passende Paket in `super` / einen ROM-Build. Prüfe vor dem Flashen oder Packen Paketnamen, Mount-Pfad und Berechtigungsdatei deiner ROM.
 
-Siehe die Anleitung zur Systemintegration: https://github.com/SaeedX302/Sidelo-Installer/blob/main/docs/README.md
+Siehe die Anleitung zur Systemintegration: https://saeedx302.github.io/Sidelo-Installer-Website/
 
 ## Lokalisierung
 
-Hilf mit, Sidelo auf [Weblate](https://hosted.weblate.org/engage/installerx-revived/) zu übersetzen.
-
-[![Lokalisierungsstatus](https://hosted.weblate.org/widget/installerx-revived/strings/multi-auto.svg)](https://hosted.weblate.org/engage/installerx-revived/)
+Melde fehlende oder unpassende Übersetzungen über [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues).
 
 ## Lizenz
 
-Copyright (C) [iamr0s](https://github.com/iamr0s) and [InstallerX Revived Contributors](https://github.com/wxxsfxyzm/InstallerX-Revived/graphs/contributors)
+Copyright (C) [iamr0s](https://github.com/iamr0s) and contributors
+
+Ursprüngliche Copyright-Hinweise bleiben in den Quelldateien erhalten.
 
 Sidelo wird unter der [GNU General Public License v3](http://www.gnu.org/licenses/gpl-3.0) veröffentlicht.
 
@@ -137,7 +135,6 @@ Wenn du deine Arbeit auf Sidelo stützt, musst du die Open-Source-Lizenzbedingun
 
 Dieses Projekt verwendet Code aus folgenden Projekten oder basiert auf deren Implementierung:
 
-- [iamr0s/InstallerX](https://github.com/iamr0s/InstallerX)
 - [tiann/KernelSU](https://github.com/tiann/KernelSU)
 - [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku)
 - [zacharee/InstallWithOptions](https://github.com/zacharee/InstallWithOptions)

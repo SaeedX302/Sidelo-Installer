@@ -8,11 +8,12 @@
 
 > Install. Manage. Control.
 
-**Sidelo** is a modern, open-source Android package installer supporting APK, APKS, APKM and XAPK files. Based on InstallerX Revived.
+**Sidelo** is a modern, open-source Android package installer supporting APK, APKS, APKM and XAPK files.
 
 Sidelo by TSun Studio replaces limited stock or OEM package installers with a cleaner interface, broader package support, configurable installation profiles, and privileged workflows through Shizuku, Root, Dhizuku, or the system package manager mode.
 
-Sidelo is a GPL-3.0 continuation of [InstallerX Revived](https://github.com/wxxsfxyzm/InstallerX-Revived), which itself continues the original [InstallerX](https://github.com/iamr0s/InstallerX) project.
+Documentation: [https://saeedx302.github.io/Sidelo-Installer-Website/](https://saeedx302.github.io/Sidelo-Installer-Website/)
+Source: [https://github.com/SaeedX302/Sidelo-Installer](https://github.com/SaeedX302/Sidelo-Installer)
 
 ## Highlights
 
@@ -109,18 +110,18 @@ This is a high-risk advanced workflow. The short version is: use Core Patch to o
 
 ## License
 
-Copyright (C) [iamr0s](https://github.com/iamr0s), [InstallerX Revived Contributors](https://github.com/wxxsfxyzm/InstallerX-Revived/graphs/contributors), and Sidelo contributors.
+Copyright (C) [iamr0s](https://github.com/iamr0s) and contributors, and Sidelo contributors.
+
+Original copyright notices are retained in the source files.
 
 Sidelo Installer is released under the [GNU General Public License v3](http://www.gnu.org/licenses/gpl-3.0).
 
-Based on InstallerX Revived. If you base your work on Sidelo, you must comply with the open-source license terms of the specific source version you use.
+If you base your work on Sidelo, you must comply with the open-source license terms of the specific source version you use.
 
 ## Acknowledgements
 
 This project uses code from, or is based on the implementation of, the following projects:
 
-- [iamr0s/InstallerX](https://github.com/iamr0s/InstallerX)
-- [wxxsfxyzm/InstallerX-Revived](https://github.com/wxxsfxyzm/InstallerX-Revived)
 - [tiann/KernelSU](https://github.com/tiann/KernelSU)
 - [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku)
 - [zacharee/InstallWithOptions](https://github.com/zacharee/InstallWithOptions)

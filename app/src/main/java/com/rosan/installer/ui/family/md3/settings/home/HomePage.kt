@@ -235,9 +235,9 @@ fun HomePage(
                     item {
                         BaseWidget(
                             iconPlaceholder = false,
-                            title = stringResource(R.string.home_learn_more_installerx_title),
-                            description = stringResource(R.string.home_learn_more_installerx_desc),
-                            onClick = { uriHandler.openUri(AppConfig.SOURCE_README_URL) },
+                            title = stringResource(R.string.home_learn_more_sidelo_title),
+                            description = stringResource(R.string.home_learn_more_sidelo_desc),
+                            onClick = { uriHandler.openUri(AppConfig.SOURCE_WEBSITE_URL) },
                         )
                     }
                 }

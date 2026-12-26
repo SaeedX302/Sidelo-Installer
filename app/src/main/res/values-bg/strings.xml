@@ -186,8 +186,8 @@
     <string name="notification_style">Стил на Нотификацията</string>
     <string name="priv_page_what_is_this_title">Какво е това?</string>
     <string name="lab_mi_island_outer_glow">Външен Блясък</string>
-    <string name="home_learn_more_installerx_title">Научи за Sidelo</string>
-    <string name="home_learn_more_installerx_desc">Научи как да настроиш и използваш Sidelo</string>
+    <string name="home_learn_more_sidelo_title">Научи за Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">Научи как да настроиш и използваш Sidelo</string>
     <string name="lab_show_apk_path_label">Файлова локация</string>
     <string name="lab_show_apk_path">Покажи файлова локация</string>
     <string name="lab_update_github_proxy_official">Официален</string>

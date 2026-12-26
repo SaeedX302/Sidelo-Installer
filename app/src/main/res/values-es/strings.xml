@@ -765,8 +765,8 @@
     <string name="long_click_background_install">Mantén pulsado para instalar en segundo plano</string>
     <string name="long_click_background_install_desc">En segundo plano al mantener pulsado el botón de instalar</string>
     <string name="home_learn_more_title">Más información</string>
-    <string name="home_learn_more_installerx_title">Más información sobre Sidelo</string>
-    <string name="home_learn_more_installerx_desc">Aprende a configurar y usar Sidelo</string>
+    <string name="home_learn_more_sidelo_title">Más información sobre Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">Aprende a configurar y usar Sidelo</string>
     <string name="history">Historial</string>
     <string name="history_empty_title">Aún no hay registros</string>
     <string name="history_empty_desc">Los registros de instalación y desinstalación aparecerán aquí cuando finalice una operación.</string>

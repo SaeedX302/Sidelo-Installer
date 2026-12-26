@@ -3,7 +3,6 @@
     <string name="app_full_name" translatable="false">Sidelo Installer</string>
     <string name="app_brand" translatable="false">Sidelo by TSun Studio</string>
     <string name="app_tagline" translatable="false">Install. Manage. Control.</string>
-    <string name="app_attribution" translatable="false">基于 InstallerX Revived</string>
     <string name="warning">警告</string>
     <string name="open_source_license">开放源代码许可</string>
     <string name="open_source_license_settings_description">查看本应用所使用的第三方开源库及其许可证信息</string>
@@ -1004,8 +1003,8 @@
     <string name="home_device_info_active_authorizer">正在使用的特权</string>
     <string name="home_device_info_default_installer">当前系统使用的安装活动</string>
     <string name="home_learn_more_title">了解更多</string>
-    <string name="home_learn_more_installerx_title">了解 Sidelo</string>
-    <string name="home_learn_more_installerx_desc">了解如何配置和使用 Sidelo</string>
+    <string name="home_learn_more_sidelo_title">了解 Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">了解如何配置和使用 Sidelo</string>
     <string name="unarchive_restore">恢复</string>
     <string name="unarchive_title">恢复 %1$s？</string>
     <string name="unarchive_message">%1$s 将恢复这个已归档应用</string>

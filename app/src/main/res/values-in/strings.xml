@@ -817,8 +817,8 @@
     <string name="backup_settings_file_write_failed">Tidak dapat menulis file cadangan</string>
     <string name="config_install_requester_mode_disable">Belum diatur</string>
     <string name="home_learn_more_title">Pelajari lebih lanjut</string>
-    <string name="home_learn_more_installerx_title">Pelajari tentang Sidelo</string>
-    <string name="home_learn_more_installerx_desc">Pelajari cara mengonfigurasi dan menggunakan Sidelo</string>
+    <string name="home_learn_more_sidelo_title">Pelajari tentang Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">Pelajari cara mengonfigurasi dan menggunakan Sidelo</string>
     <string name="locking_default_installer">Tetapkan sebagai pemasang bawaan…</string>
     <string name="unlocking_default_installer">Menghapus pemasang bawaan…</string>
     <string name="config_try_multiple_authorizers_on_install">Otorisasi cerdas</string>

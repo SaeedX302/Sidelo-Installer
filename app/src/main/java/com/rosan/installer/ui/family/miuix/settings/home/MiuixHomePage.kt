@@ -218,15 +218,15 @@ fun MiuixHomePage(
                 item {
                     Card(modifier = Modifier.padding(bottom = 12.dp)) {
                         BasicComponent(
-                            title = stringResource(R.string.home_learn_more_installerx_title),
-                            summary = stringResource(R.string.home_learn_more_installerx_desc),
+                            title = stringResource(R.string.home_learn_more_sidelo_title),
+                            summary = stringResource(R.string.home_learn_more_sidelo_desc),
                             endActions = {
                                 Icon(
                                     painter = painterResource(id = R.drawable.ic_link_icon),
                                     contentDescription = null,
                                 )
                             },
-                            onClick = { uriHandler.openUri(AppConfig.SOURCE_README_URL) },
+                            onClick = { uriHandler.openUri(AppConfig.SOURCE_WEBSITE_URL) },
                         )
                     }
                 }

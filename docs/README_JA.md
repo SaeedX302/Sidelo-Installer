@@ -2,8 +2,6 @@
 
 **Sidelo by TSun Studio** · Install. Manage. Control.
 
-Based on InstallerX Revived.
-
 [English](README.md) | [简体中文](README_CN.md) | [Español](README_ES.md) | **日本語** | [Deutsch](README_DE.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
@@ -15,13 +13,13 @@ Based on InstallerX Revived.
 
 より良いアプリインストーラーを探していますか？ **Sidelo** を試してみてください。
 
-Sidelo は、モダンな Android パッケージインストーラーであり、InstallerX Revived をベースにし、元の [InstallerX](https://github.com/iamr0s/InstallerX) プロジェクトを継続しています。
+Sidelo は、モダンな Android パッケージインストーラーです。
 
 制限の多い標準または OEM インストーラーを置き換え、より分かりやすい UI、幅広いパッケージ形式、設定可能なインストールプロファイル、Shizuku / Root / Dhizuku / システムインストーラーモードによる特権ワークフローを提供します。
 
 ## ドキュメント
 
-完全なユーザーガイド、インストール手順、高度なオプション、システム統合の注意事項、FAQ は [README](https://github.com/SaeedX302/Sidelo-Installer/blob/main/docs/README.md) で管理されています。
+完全なユーザーガイド、インストール手順、高度なオプション、システム統合の注意事項、FAQ は [ドキュメントサイト](https://saeedx302.github.io/Sidelo-Installer-Website/) にあります。
 
 ## 主な機能
 
@@ -117,17 +115,17 @@ Issue を作成する前に、必要なログと再現情報について [CONTRI
 
 これは高リスクな上級者向けワークフローです。概要としては、Core Patch で APK を上書きする、対応モジュールをフラッシュする、または該当パッケージを `super` / ROM ビルドに組み込みます。フラッシュや組み込みの前に、ROM のパッケージ名、マウントパス、権限ファイルを確認してください。
 
-詳細はシステム統合ガイドを参照してください: https://github.com/SaeedX302/Sidelo-Installer/blob/main/docs/README.md
+詳細はシステム統合ガイドを参照してください: https://saeedx302.github.io/Sidelo-Installer-Website/
 
 ## ローカライズ
 
-[Weblate](https://hosted.weblate.org/engage/installerx-revived/) で Sidelo の翻訳に協力できます。
-
-[![ローカライズ状況](https://hosted.weblate.org/widget/installerx-revived/strings/multi-auto.svg)](https://hosted.weblate.org/engage/installerx-revived/)
+不足している翻訳や不適切な訳は [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) で報告してください。
 
 ## ライセンス
 
-Copyright (C) [iamr0s](https://github.com/iamr0s) and [InstallerX Revived Contributors](https://github.com/wxxsfxyzm/InstallerX-Revived/graphs/contributors)
+Copyright (C) [iamr0s](https://github.com/iamr0s) and contributors
+
+元の著作権表示はソースファイルに保持されています。
 
 Sidelo は [GNU General Public License v3](http://www.gnu.org/licenses/gpl-3.0) の下で公開されています。
 
@@ -137,7 +135,6 @@ Sidelo を基に作業する場合、使用する特定のソースバージョ�
 
 このプロジェクトは、以下のプロジェクトのコードを使用、または実装を参考にしています:
 
-- [iamr0s/InstallerX](https://github.com/iamr0s/InstallerX)
 - [tiann/KernelSU](https://github.com/tiann/KernelSU)
 - [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku)
 - [zacharee/InstallWithOptions](https://github.com/zacharee/InstallWithOptions)
