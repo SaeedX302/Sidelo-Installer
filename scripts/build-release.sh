@@ -26,19 +26,23 @@ if [[ -z "$VERSION" ]]; then
   exit 1
 fi
 
+read_property() {
+  local key="$1"
+  local file="$2"
+  sed -n "s/^[[:space:]]*${key}[[:space:]]*[=:][[:space:]]*//p" "$file" | tr -d '\r' | head -n 1
+}
+
 if [[ -f "$ROOT/keystore.properties" ]]; then
-  # shellcheck disable=SC1091
-  set -a
-  storeFile="$(awk -F= '/^storeFile=/{print substr($0, index($0,$2))}' "$ROOT/keystore.properties")"
-  storePassword="$(awk -F= '/^storePassword=/{print substr($0, index($0,$2))}' "$ROOT/keystore.properties")"
-  keyAlias="$(awk -F= '/^keyAlias=/{print substr($0, index($0,$2))}' "$ROOT/keystore.properties")"
-  keyPassword="$(awk -F= '/^keyPassword=/{print substr($0, index($0,$2))}' "$ROOT/keystore.properties")"
-  set +a
-  export KEYSTORE_FILE="${KEYSTORE_FILE:-$storeFile}"
-  export KEYSTORE_PASSWORD="${KEYSTORE_PASSWORD:-$storePassword}"
-  export KEY_ALIAS="${KEY_ALIAS:-$keyAlias}"
-  export KEY_PASSWORD="${KEY_PASSWORD:-$keyPassword}"
+  storeFile="$(read_property storeFile "$ROOT/keystore.properties")"
+  storePassword="$(read_property storePassword "$ROOT/keystore.properties")"
+  keyAlias="$(read_property keyAlias "$ROOT/keystore.properties")"
+  keyPassword="$(read_property keyPassword "$ROOT/keystore.properties")"
+  KEYSTORE_FILE="${storeFile:-${KEYSTORE_FILE:-}}"
+  KEYSTORE_PASSWORD="${storePassword:-${KEYSTORE_PASSWORD:-}}"
+  KEY_ALIAS="${keyAlias:-${KEY_ALIAS:-}}"
+  KEY_PASSWORD="${keyPassword:-${KEY_PASSWORD:-}}"
 fi
+export KEYSTORE_FILE KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD
 
 if [[ -z "${KEYSTORE_FILE:-}" || -z "${KEYSTORE_PASSWORD:-}" || -z "${KEY_ALIAS:-}" || -z "${KEY_PASSWORD:-}" ]]; then
   echo "Missing signing material. Provide keystore.properties or KEYSTORE_FILE, KEYSTORE_PASSWORD, KEY_ALIAS, and KEY_PASSWORD." >&2

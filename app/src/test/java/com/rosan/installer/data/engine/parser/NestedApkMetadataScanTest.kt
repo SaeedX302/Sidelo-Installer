@@ -69,6 +69,36 @@ class NestedApkMetadataScanTest {
         assertTrue(error is java.io.IOException)
     }
 
+    @Test
+    fun `streaming scan rejects duplicate manifests so analysis can fall back`() {
+        val error = runCatching {
+            scanNestedApkMetadata(duplicateManifestZip().inputStream())
+        }.exceptionOrNull()
+        assertTrue(error is java.io.IOException)
+    }
+
+    private fun duplicateManifestZip(): ByteArray {
+        fun localEntry(name: String, data: ByteArray): ByteArray {
+            val nameBytes = name.toByteArray()
+            val header = ByteBuffer.allocate(30 + nameBytes.size).order(ByteOrder.LITTLE_ENDIAN)
+            header.putInt(0x04034b50)
+            header.putShort(20)
+            header.putShort(0)
+            header.putShort(0)
+            header.putShort(0)
+            header.putShort(0)
+            header.putInt(0)
+            header.putInt(data.size)
+            header.putInt(data.size)
+            header.putShort(nameBytes.size.toShort())
+            header.putShort(0)
+            header.put(nameBytes)
+            return header.array() + data
+        }
+        return localEntry("AndroidManifest.xml", FIXTURE_MANIFEST) +
+            localEntry("AndroidManifest.xml", FIXTURE_MANIFEST)
+    }
+
     private fun nestedApk(manifest: ByteArray?, nativeLib: String?): ByteArray {
         val bytes = ByteArrayOutputStream()
         ZipOutputStream(bytes).use { zip ->

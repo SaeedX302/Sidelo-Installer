@@ -491,6 +491,42 @@ class AnalyzeInstallStateUseCaseTest {
     }
 
     @Test
+    fun `platform implicit permissions outside the split table are not reported removed`() {
+        val base = AppEntity.BaseEntity(
+            packageName = "example.app", sharedUserId = null,
+            data = DataEntity.FileEntity("base.apk"), versionCode = 2, versionName = "2",
+            label = "Example", icon = null, targetSdk = "36", minSdk = "28",
+            permissions = listOf("android.permission.INTERNET"),
+        )
+        val notices = AnalyzeInstallStateUseCase()(
+            currentPackage = PackageAnalysisResult(
+                packageName = "example.app",
+                sessionMode = SessionMode.Single,
+                appEntities = listOf(SelectInstallEntity(base, true)),
+                installedAppInfo = InstalledAppInfo(
+                    "example.app", null, "Example", 1, "1", null, 28, 36,
+                    permissions = listOf(
+                        "android.permission.INTERNET",
+                        "android.permission.VIBRATE",
+                    ),
+                    implicitPermissions = listOf("android.permission.VIBRATE"),
+                ),
+                signatureCheckPerformed = false,
+                signatureMatchStatus = SignatureMatchStatus.MATCH,
+                identityStatus = PackageIdentityStatus.NOT_APPLICABLE,
+            ),
+            entityToInstall = base,
+            primaryEntity = null,
+            isSplitUpdateMode = false,
+            containerType = DataType.APK,
+            systemArch = Architecture.ARM64,
+            systemSdkInt = 36,
+            checkAppSignature = false,
+        ).notices.filterIsInstance<InstallNotice.PermissionChanges>()
+        assertTrue(notices.isEmpty())
+    }
+
+    @Test
     fun `implicit permission still implied by the pending manifest is not reported removed`() {
         val base = AppEntity.BaseEntity(
             packageName = "example.app", sharedUserId = null,
@@ -514,6 +550,42 @@ class AnalyzeInstallStateUseCaseTest {
                         "android.permission.ACCESS_COARSE_LOCATION",
                         "android.permission.ACCESS_BACKGROUND_LOCATION",
                     ),
+                ),
+                signatureCheckPerformed = false,
+                signatureMatchStatus = SignatureMatchStatus.MATCH,
+                identityStatus = PackageIdentityStatus.NOT_APPLICABLE,
+            ),
+            entityToInstall = base,
+            primaryEntity = base,
+            isSplitUpdateMode = false,
+            containerType = DataType.APK,
+            systemArch = Architecture.ARM64,
+            systemSdkInt = 36,
+            checkAppSignature = false,
+        ).notices.filterIsInstance<InstallNotice.PermissionChanges>()
+        assertTrue(notices.isEmpty())
+    }
+
+    @Test
+    fun `unknown sdk metadata does not report installed implicit permissions removed`() {
+        val base = AppEntity.BaseEntity(
+            packageName = "example.app", sharedUserId = null,
+            data = DataEntity.FileEntity("base.apk"), versionCode = 2, versionName = "2",
+            label = "Example", icon = null, targetSdk = null, minSdk = null,
+            permissions = listOf("android.permission.ACCESS_FINE_LOCATION"),
+        )
+        val notices = AnalyzeInstallStateUseCase()(
+            currentPackage = PackageAnalysisResult(
+                packageName = "example.app",
+                sessionMode = SessionMode.Single,
+                appEntities = listOf(SelectInstallEntity(base, true)),
+                installedAppInfo = InstalledAppInfo(
+                    "example.app", null, "Example", 1, "1", null, 28, 28,
+                    permissions = listOf(
+                        "android.permission.ACCESS_FINE_LOCATION",
+                        "android.permission.ACCESS_BACKGROUND_LOCATION",
+                    ),
+                    implicitPermissions = listOf("android.permission.ACCESS_BACKGROUND_LOCATION"),
                 ),
                 signatureCheckPerformed = false,
                 signatureMatchStatus = SignatureMatchStatus.MATCH,
