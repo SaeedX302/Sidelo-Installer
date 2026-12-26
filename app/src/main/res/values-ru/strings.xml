@@ -755,8 +755,8 @@
     <string name="long_click_background_install">Длительный щелчок для фоновой установки</string>
     <string name="long_click_background_install_desc">Фоновый режим при длительном щелчке кнопки установки</string>
     <string name="home_learn_more_title">Узнать больше</string>
-    <string name="home_learn_more_installerx_title">Узнайте больше о Sidelo</string>
-    <string name="home_learn_more_installerx_desc">Руководство по настройке и использованию Sidelo</string>
+    <string name="home_learn_more_sidelo_title">Узнайте больше о Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">Руководство по настройке и использованию Sidelo</string>
     <string name="history_clear_confirm_desc">Все записи об установке и удалении будут удалены. Это невозможно отменить.</string>
     <string name="history_clear">Очистить историю</string>
     <string name="history">История</string>

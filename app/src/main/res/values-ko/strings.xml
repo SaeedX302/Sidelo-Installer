@@ -755,8 +755,8 @@
     <string name="home_device_info_active_authorizer">사용 중인 권한 방식</string>
     <string name="home_device_info_default_installer">기본 설치 프로그램 액티비티</string>
     <string name="home_learn_more_title">더 알아보기</string>
-    <string name="home_learn_more_installerx_title">Sidelo 알아보기</string>
-    <string name="home_learn_more_installerx_desc">Sidelo 설정 및 사용 방법 알아보기</string>
+    <string name="home_learn_more_sidelo_title">Sidelo 알아보기</string>
+    <string name="home_learn_more_sidelo_desc">Sidelo 설정 및 사용 방법 알아보기</string>
     <string name="history">기록</string>
     <string name="history_empty_title">아직 기록이 없습니다</string>
     <string name="history_empty_desc">설치 또는 제거 작업이 완료되면 기록이 여기에 표시됩니다.</string>

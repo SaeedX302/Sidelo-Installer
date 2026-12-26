@@ -756,7 +756,7 @@
     <string name="history_operation_session_confirm">工作階段</string>
     <string name="backup_settings_restore">重設設定</string>
     <string name="config_allow_sig_unknown">封鎖未知簽名</string>
-    <string name="home_learn_more_installerx_title">深入瞭解 Sidelo</string>
+    <string name="home_learn_more_sidelo_title">深入瞭解 Sidelo</string>
     <string name="unavailable">不可用</string>
     <string name="suggestion_allow_unknown_source">允許此來源</string>
     <string name="history_operation_install">安裝</string>
@@ -786,7 +786,7 @@
     <string name="installer_prepare_signature_candidate_rotation_unconfirmed">無法確認作用中的簽署方案或輪替能力。最終結果取決於系統驗證。</string>
     <string name="long_click_background_install">長按以在背景中安裝</string>
     <string name="install_confirm_pre_approval_tip">允許 %1$s 預先批准安裝此應用程式嗎？</string>
-    <string name="home_learn_more_installerx_desc">知曉如何配置並使用 Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">知曉如何配置並使用 Sidelo</string>
     <string name="long_click_background_install_desc">長按「安裝」按鈕時的背景</string>
     <string name="working_status_default_installer">正作為預設安裝器運作</string>
     <string name="installer_prepare_signature_rotation_compatible">簽名輪替相容。當前的套件憑證存在於已安裝的應用程式簽名憑證血統中。最終的更新相容性由系統決定。</string>

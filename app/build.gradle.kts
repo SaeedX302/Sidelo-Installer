@@ -31,7 +31,7 @@ android {
     val hasCustomSigning = storeFile != null && storePassword != null && keyAlias != null && keyPassword != null
 
     defaultConfig {
-        // If you use InstallerX source code, package it into apk or other installation package format
+        // If you use Sidelo source code, package it into apk or other installation package format
         // Please change the applicationId to one that does not conflict with any official release.
         applicationId = project.findProperty("APP_ID") as String? ?: "com.rosan.installer.x.revived"
 

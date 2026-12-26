@@ -95,10 +95,6 @@ fun StatusWidget(viewModel: AboutViewModel, useBlur: Boolean = false) {
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Text(
-                    text = stringResource(id = R.string.app_attribution),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                Text(
                     text = versionInfoText,
                     style = MaterialTheme.typography.bodyMedium,
                 )

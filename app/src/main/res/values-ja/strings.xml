@@ -805,8 +805,8 @@
     <string name="suggestion_allow_unknown_source">このソースを許可</string>
     <string name="suggestion_allow_unknown_source_desc">Android の設定を開いて、このアプリがパッケージのインストールを要求することを許可してください</string>
     <string name="home_learn_more_title">詳細はこちら</string>
-    <string name="home_learn_more_installerx_title">Sidelo について詳しく知る</string>
-    <string name="home_learn_more_installerx_desc">Sidelo の設定方法と使用方法を学ぶ</string>
+    <string name="home_learn_more_sidelo_title">Sidelo について詳しく知る</string>
+    <string name="home_learn_more_sidelo_desc">Sidelo の設定方法と使用方法を学ぶ</string>
     <string name="unarchive_restore">復元</string>
     <string name="unarchive_title">%1$s を復元しますか？</string>
     <string name="unarchive_message">%1$s は、このアーカイブされたアプリを復元します。</string>

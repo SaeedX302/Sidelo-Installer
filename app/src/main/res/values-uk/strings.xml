@@ -633,8 +633,8 @@
     <string name="home_device_info_active_authorizer">Авторизатор використовується</string>
     <string name="home_device_info_default_installer">Активність інсталятора за замовчуванням</string>
     <string name="home_learn_more_title">Дізнатися більше</string>
-    <string name="home_learn_more_installerx_title">Дізнайтеся про Sidelo</string>
-    <string name="home_learn_more_installerx_desc">Дізнайтеся, як налаштувати та використовувати Sidelo</string>
+    <string name="home_learn_more_sidelo_title">Дізнайтеся про Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">Дізнайтеся, як налаштувати та використовувати Sidelo</string>
     <string name="unarchive_restore">Відновити</string>
     <string name="unarchive_title">Відновити %1$s?</string>
     <string name="unarchive_message">%1$s відновить цю архівовану програму.</string>

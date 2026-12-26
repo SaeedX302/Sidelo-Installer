@@ -755,8 +755,8 @@
     <string name="config_toast_mode_background_only">Chỉ khi hộp thoại bị ẩn</string>
     <string name="config_toast_mode_always">Luôn hiện Toast</string>
     <string name="home_learn_more_title">Tìm hiểu Thêm</string>
-    <string name="home_learn_more_installerx_title">Tìm hiểu về Sidelo</string>
-    <string name="home_learn_more_installerx_desc">Tìm hiểu cách để cấu hình và sử dụng Sidelo</string>
+    <string name="home_learn_more_sidelo_title">Tìm hiểu về Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">Tìm hiểu cách để cấu hình và sử dụng Sidelo</string>
     <string name="history">Lịch sử</string>
     <string name="history_empty_title">Chưa có bản ghi nào</string>
     <string name="history_empty_desc">Bản ghi về quá trình cài đặt và gỡ cài đặt sẽ hiển thị ở đây sau khi một thao tác hoàn tất.</string>

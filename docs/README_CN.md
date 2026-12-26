@@ -2,8 +2,6 @@
 
 **Sidelo by TSun Studio** · Install. Manage. Control.
 
-Based on InstallerX Revived.
-
 [English](README.md) | **简体中文** | [Español](README_ES.md) | [日本語](README_JA.md) | [Deutsch](README_DE.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
@@ -15,13 +13,13 @@ Based on InstallerX Revived.
 
 一款应用安装程序，为什么不试试 **Sidelo**？
 
-Sidelo 是一款现代 Android 软件包安装器，基于 InstallerX Revived，并延续原 [InstallerX](https://github.com/iamr0s/InstallerX) 项目。
+Sidelo 是一款现代 Android 软件包安装器。
 
 它旨在替代功能受限的原生或 OEM 安装器，提供更完整的包格式支持、更清晰的安装界面、可按来源定制的配置文件，以及基于 Shizuku、Root、Dhizuku 或系统包管理器模式的特权工作流。
 
 ## 文档
 
-完整用户指南、安装说明、高级选项、系统集成和 FAQ 统一维护在[README](https://github.com/SaeedX302/Sidelo-Installer/blob/main/docs/README.md)。
+完整用户指南、安装说明、高级选项、系统集成和 FAQ 见[文档网站](https://saeedx302.github.io/Sidelo-Installer-Website/)。
 
 ## 核心能力
 
@@ -118,17 +116,17 @@ gpr.key=YOUR_PERSONAL_ACCESS_TOKEN
 
 这是高风险高级操作。简要来说，可以在核心破解后覆盖安装 APK，也可以刷入匹配模块，或在打包 `super` / 制作 ROM 时内置匹配包。刷入或打包前必须确认包名、挂载路径和权限文件与当前 ROM 完全匹配。
 
-详见系统集成文档：https://github.com/SaeedX302/Sidelo-Installer/blob/main/docs/README.md
+详见系统集成文档：https://saeedx302.github.io/Sidelo-Installer-Website/
 
 ## 本地化
 
-欢迎通过 [Weblate](https://hosted.weblate.org/engage/installerx-revived/) 参与翻译。
-
-[![翻译状态](https://hosted.weblate.org/widget/installerx-revived/strings/multi-auto.svg)](https://hosted.weblate.org/engage/installerx-revived/)
+如需补充或修正翻译，请通过 [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) 反馈。
 
 ## 开源协议
 
-Copyright (C) [iamr0s](https://github.com/iamr0s) and [InstallerX Revived Contributors](https://github.com/wxxsfxyzm/InstallerX-Revived/graphs/contributors)
+Copyright (C) [iamr0s](https://github.com/iamr0s) and contributors
+
+原始版权声明保留在源文件中。
 
 Sidelo 基于 [GNU General Public License v3](http://www.gnu.org/licenses/gpl-3.0) 开源。
 
@@ -138,7 +136,6 @@ Sidelo 基于 [GNU General Public License v3](http://www.gnu.org/licenses/gpl-3.
 
 本项目使用了以下项目的代码，或参考了它们的实现：
 
-- [iamr0s/InstallerX](https://github.com/iamr0s/InstallerX)
 - [tiann/KernelSU](https://github.com/tiann/KernelSU)
 - [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku)
 - [zacharee/InstallWithOptions](https://github.com/zacharee/InstallWithOptions)

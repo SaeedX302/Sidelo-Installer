@@ -47,7 +47,7 @@ body:
         example:\
         Device: Xiaomi\
         OS: HyperOS 2.0.200, Android 15\
-        InstallerX Version: latest alpha/latest stable
+        Sidelo Version: latest preview/latest stable
     validations:
       required: true
 

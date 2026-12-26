@@ -36,4 +36,4 @@ Use `com.rosan.installer:ui-miuix:0.1.0-SNAPSHOT` for Miuix, or declare `ui-core
 
 To migrate from the former `ui-components` artifact, replace it with the selected library or declare both if the project uses both families. Use `-PUI_COMPONENTS_VERSION=<version>` to publish the libraries with a different version.
 
-The glass and blur dependencies declare API 33 in their manifests. Consumers of any of these libraries can use `minSdk = 33`. InstallerX uses manifest overrides and runtime capability checks to support earlier versions.
+The glass and blur dependencies declare API 33 in their manifests. Consumers of any of these libraries can use `minSdk = 33`. Sidelo uses manifest overrides and runtime capability checks to support earlier versions.

@@ -531,13 +531,6 @@ private fun AboutContentBody(
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    modifier = Modifier.padding(top = 2.dp),
-                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                    text = stringResource(id = R.string.app_attribution),
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                )
-                Text(
                     modifier = Modifier.padding(top = 6.dp),
                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     text = versionInfoText,

@@ -886,8 +886,8 @@
     <string name="suggestion_allow_unknown_source">Permitir Esta Fonte</string>
     <string name="suggestion_allow_unknown_source_desc">Abrir as configurações do Android para permitir que esta app solicite a instalação de pacotes</string>
     <string name="home_learn_more_title">Saiba Mais</string>
-    <string name="home_learn_more_installerx_title">Saiba mais sobre o Sidelo</string>
-    <string name="home_learn_more_installerx_desc">Saiba como configurar e usar o Sidelo</string>
+    <string name="home_learn_more_sidelo_title">Saiba mais sobre o Sidelo</string>
+    <string name="home_learn_more_sidelo_desc">Saiba como configurar e usar o Sidelo</string>
     <string name="unarchive_restore">Restaurar</string>
     <string name="unarchive_title">Restaurar %1$s?</string>
     <string name="unarchive_message">%1$s irá restaurar esta app arquivada.</string>
