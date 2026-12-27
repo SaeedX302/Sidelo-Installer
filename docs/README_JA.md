@@ -5,9 +5,9 @@
 [English](README.md) | [简体中文](README_CN.md) | [Español](README_ES.md) | **日本語** | [Deutsch](README_DE.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![安定版](https://img.shields.io/github/v/release/SaeedX302/Sidelo-Installer?label=安定版)](https://github.com/SaeedX302/Sidelo-Installer/releases/latest)
-[![ベータ版](https://img.shields.io/github/v/release/SaeedX302/Sidelo-Installer?include_prereleases&label=ベータ版)](https://github.com/SaeedX302/Sidelo-Installer/releases)
-[![Issues](https://img.shields.io/badge/GitHub-Issues-blue)](https://github.com/SaeedX302/Sidelo-Installer/issues)
+[![安定版](https://img.shields.io/github/v/release/saeed-io/Sidelo-Installer?label=安定版)](https://github.com/saeed-io/Sidelo-Installer/releases/latest)
+[![ベータ版](https://img.shields.io/github/v/release/saeed-io/Sidelo-Installer?include_prereleases&label=ベータ版)](https://github.com/saeed-io/Sidelo-Installer/releases)
+[![Issues](https://img.shields.io/badge/GitHub-Issues-blue)](https://github.com/saeed-io/Sidelo-Installer/issues)
 
 > モダンで機能的な Android アプリインストーラー。（鳥の中には、檻に入れるべきではないものもいます。その羽はあまりにも鮮やかだからです。）
 
@@ -44,10 +44,10 @@ Sidelo は、モダンな Android パッケージインストーラーです。
 
 ## ダウンロード
 
-- **安定版:** https://github.com/SaeedX302/Sidelo-Installer/releases/latest
-- **Preview ビルド:** https://github.com/SaeedX302/Sidelo-Installer/releases
-- **CI ビルド:** https://github.com/SaeedX302/Sidelo-Installer/actions/workflows/auto-preview-dev.yml
-- **GitHub Issues:** https://github.com/SaeedX302/Sidelo-Installer/issues
+- **安定版:** https://github.com/saeed-io/Sidelo-Installer/releases/latest
+- **Preview ビルド:** https://github.com/saeed-io/Sidelo-Installer/releases
+- **CI ビルド:** https://github.com/saeed-io/Sidelo-Installer/actions/workflows/auto-preview-dev.yml
+- **GitHub Issues:** https://github.com/saeed-io/Sidelo-Installer/issues
 
 不具合を報告する場合は、Stable では既に修正済みの可能性があるため、可能な限り最新の Preview または CI ビルドで再現してください。
 
@@ -95,7 +95,7 @@ gpr.key=YOUR_PERSONAL_ACCESS_TOKEN
 
 ### 不具合報告や質問はどこで行えばよいですか？
 
-再現可能な不具合や具体的な feature request は [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) に投稿してください。良い提案も歓迎します。一般的な質問や互換性に関する相談は [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) を利用してください。
+再現可能な不具合や具体的な feature request は [GitHub Issues](https://github.com/saeed-io/Sidelo-Installer/issues) に投稿してください。良い提案も歓迎します。一般的な質問や互換性に関する相談は [GitHub Issues](https://github.com/saeed-io/Sidelo-Installer/issues) を利用してください。
 
 Issue を作成する前に、必要なログと再現情報について [CONTRIBUTING.md](../CONTRIBUTING.md) を読んでください。
 
@@ -119,7 +119,7 @@ Issue を作成する前に、必要なログと再現情報について [CONTRI
 
 ## ローカライズ
 
-不足している翻訳や不適切な訳は [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) で報告してください。
+不足している翻訳や不適切な訳は [GitHub Issues](https://github.com/saeed-io/Sidelo-Installer/issues) で報告してください。
 
 ## ライセンス
 
