@@ -13,7 +13,7 @@ object AppConfig {
     }
 
     const val OFFICIAL_PACKAGE_NAME = "io.sidelo.installer"
-    const val SOURCE_REPO_OWNER = "SaeedX302"
+    const val SOURCE_REPO_OWNER = "Saeed-io"
     const val SOURCE_REPO_NAME = "Sidelo-Installer"
     const val SOURCE_REPO_URL = "https://github.com/$SOURCE_REPO_OWNER/$SOURCE_REPO_NAME"
     const val SOURCE_WEBSITE_URL = "https://sidelo.tsunstudio.cv/"

@@ -5,9 +5,9 @@
 [English](README.md) | [简体中文](README_CN.md) | [Español](README_ES.md) | [日本語](README_JA.md) | **Deutsch**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Latest Release](https://img.shields.io/github/v/release/SaeedX302/Sidelo-Installer?label=Stable)](https://github.com/SaeedX302/Sidelo-Installer/releases/latest)
-[![Prerelease](https://img.shields.io/github/v/release/SaeedX302/Sidelo-Installer?include_prereleases&label=Beta)](https://github.com/SaeedX302/Sidelo-Installer/releases)
-[![Issues](https://img.shields.io/badge/GitHub-Issues-blue)](https://github.com/SaeedX302/Sidelo-Installer/issues)
+[![Latest Release](https://img.shields.io/github/v/release/Saeed-io/Sidelo-Installer?label=Stable)](https://github.com/Saeed-io/Sidelo-Installer/releases/latest)
+[![Prerelease](https://img.shields.io/github/v/release/Saeed-io/Sidelo-Installer?include_prereleases&label=Beta)](https://github.com/Saeed-io/Sidelo-Installer/releases)
+[![Issues](https://img.shields.io/badge/GitHub-Issues-blue)](https://github.com/Saeed-io/Sidelo-Installer/issues)
 
 > Ein moderner und funktionaler Android-App-Installer. (Manche Vögel sind nicht dafür gemacht, eingesperrt zu werden, ihre Federn sind einfach zu hell.)
 
@@ -44,10 +44,10 @@ Eingeschränkte Unterstützung bedeutet, dass Sidelo funktionieren kann, einige 
 
 ## Downloads
 
-- **Stabile Versionen:** https://github.com/SaeedX302/Sidelo-Installer/releases/latest
-- **Preview-Builds:** https://github.com/SaeedX302/Sidelo-Installer/releases
-- **CI-Builds:** https://github.com/SaeedX302/Sidelo-Installer/actions/workflows/auto-preview-dev.yml
-- **GitHub Issues:** https://github.com/SaeedX302/Sidelo-Installer/issues
+- **Stabile Versionen:** https://github.com/Saeed-io/Sidelo-Installer/releases/latest
+- **Preview-Builds:** https://github.com/Saeed-io/Sidelo-Installer/releases
+- **CI-Builds:** https://github.com/Saeed-io/Sidelo-Installer/actions/workflows/auto-preview-dev.yml
+- **GitHub Issues:** https://github.com/Saeed-io/Sidelo-Installer/issues
 
 Wenn du Fehler meldest, reproduziere sie bitte nach Möglichkeit mit dem neuesten Preview- oder CI-Build, da Probleme aus Stable möglicherweise bereits behoben wurden.
 
@@ -95,7 +95,7 @@ PR-Testbuild mit separater App-ID:
 
 ### Wo melde ich Fehler oder stelle Fragen?
 
-Nutze [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) für reproduzierbare Bugs und konkrete Feature Requests. Gute Vorschläge sind ebenfalls willkommen. Nutze [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) für allgemeine Fragen und Kompatibilitätsdiskussionen.
+Nutze [GitHub Issues](https://github.com/Saeed-io/Sidelo-Installer/issues) für reproduzierbare Bugs und konkrete Feature Requests. Gute Vorschläge sind ebenfalls willkommen. Nutze [GitHub Issues](https://github.com/Saeed-io/Sidelo-Installer/issues) für allgemeine Fragen und Kompatibilitätsdiskussionen.
 
 Lies vor dem Öffnen eines Issues [CONTRIBUTING.md](../CONTRIBUTING.md), um die erforderlichen Logs und Reproduktionsdetails bereitzustellen.
 
@@ -119,7 +119,7 @@ Siehe die Anleitung zur Systemintegration: https://sidelo.tsunstudio.cv/ oder [R
 
 ## Lokalisierung
 
-Melde fehlende oder unpassende Übersetzungen über [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues).
+Melde fehlende oder unpassende Übersetzungen über [GitHub Issues](https://github.com/Saeed-io/Sidelo-Installer/issues).
 
 ## Lizenz
 

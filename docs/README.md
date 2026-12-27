@@ -3,8 +3,8 @@
 **English** | [简体中文](README_CN.md) | [Español](README_ES.md) | [日本語](README_JA.md) | [Deutsch](README_DE.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Latest Release](https://img.shields.io/github/v/release/SaeedX302/Sidelo-Installer?label=Stable)](https://github.com/SaeedX302/Sidelo-Installer/releases/latest)
-[![Prerelease](https://img.shields.io/github/v/release/SaeedX302/Sidelo-Installer?include_prereleases&label=Preview)](https://github.com/SaeedX302/Sidelo-Installer/releases)
+[![Latest Release](https://img.shields.io/github/v/release/Saeed-io/Sidelo-Installer?label=Stable)](https://github.com/Saeed-io/Sidelo-Installer/releases/latest)
+[![Prerelease](https://img.shields.io/github/v/release/Saeed-io/Sidelo-Installer?include_prereleases&label=Preview)](https://github.com/Saeed-io/Sidelo-Installer/releases)
 
 > Install. Manage. Control.
 
@@ -14,7 +14,7 @@ Sidelo by TSun Studio replaces limited stock or OEM package installers with a cl
 
 Documentation: [https://sidelo.tsunstudio.cv/](https://sidelo.tsunstudio.cv/)
 Repository guide: [docs/README.md](README.md)
-Source: [https://github.com/SaeedX302/Sidelo-Installer](https://github.com/SaeedX302/Sidelo-Installer)
+Source: [https://github.com/Saeed-io/Sidelo-Installer](https://github.com/Saeed-io/Sidelo-Installer)
 
 ## Highlights
 
@@ -40,8 +40,8 @@ Limited support means Sidelo may work, but some features can be unavailable or b
 
 ## Downloads
 
-- **Releases:** https://github.com/SaeedX302/Sidelo-Installer/releases
-- **CI builds:** https://github.com/SaeedX302/Sidelo-Installer/actions
+- **Releases:** https://github.com/Saeed-io/Sidelo-Installer/releases
+- **CI builds:** https://github.com/Saeed-io/Sidelo-Installer/actions
 
 When reporting bugs, please reproduce them on the latest preview or CI build whenever possible.
 
@@ -113,7 +113,7 @@ You can also upload the same files from the GitHub Releases page.
 
 ### Where should I report bugs or ask questions?
 
-Use [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) for reproducible bugs and concrete feature requests.
+Use [GitHub Issues](https://github.com/Saeed-io/Sidelo-Installer/issues) for reproducible bugs and concrete feature requests.
 
 Before opening an issue, please read [CONTRIBUTING.md](../CONTRIBUTING.md) for the required logs and reproduction details.
 

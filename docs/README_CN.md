@@ -5,9 +5,9 @@
 [English](README.md) | **简体中文** | [Español](README_ES.md) | [日本語](README_JA.md) | [Deutsch](README_DE.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Latest Release](https://img.shields.io/github/v/release/SaeedX302/Sidelo-Installer?label=稳定版)](https://github.com/SaeedX302/Sidelo-Installer/releases/latest)
-[![Prerelease](https://img.shields.io/github/v/release/SaeedX302/Sidelo-Installer?include_prereleases&label=测试版)](https://github.com/SaeedX302/Sidelo-Installer/releases)
-[![Issues](https://img.shields.io/badge/GitHub-Issues-blue)](https://github.com/SaeedX302/Sidelo-Installer/issues)
+[![Latest Release](https://img.shields.io/github/v/release/Saeed-io/Sidelo-Installer?label=稳定版)](https://github.com/Saeed-io/Sidelo-Installer/releases/latest)
+[![Prerelease](https://img.shields.io/github/v/release/Saeed-io/Sidelo-Installer?include_prereleases&label=测试版)](https://github.com/Saeed-io/Sidelo-Installer/releases)
+[![Issues](https://img.shields.io/badge/GitHub-Issues-blue)](https://github.com/Saeed-io/Sidelo-Installer/issues)
 
 > A modern and functional Android app installer. (You know some birds are not meant to be caged, their feathers are just too bright.)
 
@@ -45,10 +45,10 @@ Sidelo 是一款现代 Android 软件包安装器。
 
 ## 下载
 
-- **稳定版：** https://github.com/SaeedX302/Sidelo-Installer/releases/latest
-- **Preview 构建：** https://github.com/SaeedX302/Sidelo-Installer/releases
-- **CI 构建：** https://github.com/SaeedX302/Sidelo-Installer/actions/workflows/auto-preview-dev.yml
-- **GitHub Issues：** https://github.com/SaeedX302/Sidelo-Installer/issues
+- **稳定版：** https://github.com/Saeed-io/Sidelo-Installer/releases/latest
+- **Preview 构建：** https://github.com/Saeed-io/Sidelo-Installer/releases
+- **CI 构建：** https://github.com/Saeed-io/Sidelo-Installer/actions/workflows/auto-preview-dev.yml
+- **GitHub Issues：** https://github.com/Saeed-io/Sidelo-Installer/issues
 
 反馈问题时请尽量使用最新 Preview 或 CI 版本复现，因为 Stable 中的问题可能已经被修复。
 
@@ -120,7 +120,7 @@ gh release create 1.0.0 \
 
 ### 应该在哪里反馈问题或提问？
 
-可复现的 bug 和明确的 feature request 请提交到 [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues)，如果有好的建议也欢迎提出。一般问题和兼容性讨论请使用 [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues)。
+可复现的 bug 和明确的 feature request 请提交到 [GitHub Issues](https://github.com/Saeed-io/Sidelo-Installer/issues)，如果有好的建议也欢迎提出。一般问题和兼容性讨论请使用 [GitHub Issues](https://github.com/Saeed-io/Sidelo-Installer/issues)。
 
 提交 issue 前请先阅读 [CONTRIBUTING.md](../CONTRIBUTING.md)，并按要求提供日志和复现信息。
 
@@ -144,7 +144,7 @@ gh release create 1.0.0 \
 
 ## 本地化
 
-如需补充或修正翻译，请通过 [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) 反馈。
+如需补充或修正翻译，请通过 [GitHub Issues](https://github.com/Saeed-io/Sidelo-Installer/issues) 反馈。
 
 ## 开源协议
 
