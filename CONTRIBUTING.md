@@ -4,7 +4,7 @@ English and Chinese Simplified are maintained by the developer. If you find inap
 
 ## Reporting bugs
 
-Use [GitHub Issues](https://github.com/SaeedX302/Sidelo-Installer/issues) for reproducible bugs.
+Use [GitHub Issues](https://github.com/saeed-io/Sidelo-Installer/issues) for reproducible bugs.
 
 If the issue still exists, please reproduce it on the **latest preview or CI build** whenever possible. In preview and CI builds, you can export diagnostic logs from **Settings -> About**.
 
