@@ -13,9 +13,23 @@
 
 一款应用安装程序，为什么不试试 **Sidelo**？
 
-Sidelo 是一款现代 Android 软件包安装器。
+**Sidelo**（也称为 **Sidelo Installer**）是一款现代 Android 软件包安装器，支持 APK、APKS、APKM 和 XAPK。应用 ID 为 `io.sidelo.installer`。
 
 它旨在替代功能受限的原生或 OEM 安装器，提供更完整的包格式支持、更清晰的安装界面、可按来源定制的配置文件，以及基于 Shizuku、Root、Dhizuku 或系统包管理器模式的特权工作流。
+
+## 系统安装器无法使用时
+
+如果系统或 OEM 自带的软件包安装器反复停止、APK 无法安装，或系统提示应用未安装，可以使用 Sidelo 作为独立的软件包安装器。在 Sidelo 中打开 APK、APKS、APKM、XAPK 或包含 APK 的 ZIP，或在系统允许时将 Sidelo 设为默认安装器。
+
+Sidelo 适用于这些情况：
+
+- 内置安装器崩溃、停止运行，或没有弹出安装界面。
+- 需要能直接安装分包（APKS、APKM、XAPK）或 ZIP 内 APK 的 Android 安装器。
+- 安装失败时需要更明确的错误说明，例如解析失败、缺少分包、ABI 不匹配或签名冲突。
+
+Sidelo 不会修复系统自带的 Package Installer 应用。损坏、不完整、与设备不兼容，或与已安装应用签名不一致的安装包，仍会被 Android 拒绝。Play Protect 和 OEM 安装检查仍可能拦截安装。静默安装、锁定默认安装器以及部分 OEM 兼容路径需要 Shizuku、Root 或 Dhizuku。
+
+未使用特权授权时，请先授予 Sidelo **安装未知应用**权限。更完整的设置说明和故障排查见 [Sidelo 网站](https://sidelo.tsunstudio.cv/)。
 
 ## 文档
 
@@ -117,6 +131,18 @@ gh release create 1.0.0 \
 也可以在 GitHub Releases 页面手动上传这两个文件。
 
 ## 常见问题
+
+### 系统安装器无法使用，Sidelo 能帮忙吗？
+
+可以，前提是问题出在安装器本身：反复停止、没有弹出确认界面，或无法打开所选安装包。安装 Sidelo 后，用它打开 APK 或分包文件；如果未使用 Shizuku、Root 或 Dhizuku，请授予 **安装未知应用** 权限。若系统允许，可通过 Shizuku、Root 或 Dhizuku 在首页状态卡将 Sidelo 锁定为默认安装器，之后的安装请求会由 Sidelo 处理。
+
+Sidelo 不能让损坏的安装包变得可安装。解析失败、缺少证书、ABI 不匹配或签名冲突，通常意味着需要更换安装包或选择与设备匹配的版本。更完整的故障排查见 [Sidelo 网站](https://sidelo.tsunstudio.cv/)。
+
+### 无法安装 APK，或系统提示应用未安装？
+
+用 Sidelo 打开同一个文件并查看它给出的错误。常见原因包括未授予 **安装未知应用** 权限、存储空间不足、缺少分包、CPU 架构不兼容，或更新包与已安装应用的签名不一致。如果 Sidelo 提示 APK 无效或解析失败，请从可信来源重新下载。
+
+如果损坏的是系统安装器，改用 Sidelo 安装是可行的替代办法。如果是 Android 拒绝了安装包本身，Sidelo 会显示该拒绝结果，而不会绕过系统检查。
 
 ### 应该在哪里反馈问题或提问？
 

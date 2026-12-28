@@ -13,9 +13,23 @@
 
 Du suchst nach einem besseren App-Installer? Probiere **Sidelo**.
 
-Sidelo ist ein moderner Android-Paketinstaller.
+**Sidelo**, auch **Sidelo Installer** genannt, ist ein moderner Android-Paketinstaller für APK-, APKS-, APKM- und XAPK-Dateien. Die Anwendungs-ID ist `io.sidelo.installer`.
 
 Er soll eingeschränkte Stock- oder OEM-Installer durch eine klarere Oberfläche, breitere Paketunterstützung, konfigurierbare Installationsprofile und privilegierte Workflows über Shizuku, Root, Dhizuku oder den Systeminstaller-Modus ersetzen.
+
+## Wenn der Android-Paketinstaller nicht funktioniert
+
+Wenn der Stock- oder OEM-Paketinstaller immer wieder stoppt, eine APK sich nicht installieren lässt oder Android meldet, dass die App nicht installiert wurde, kann Sidelo Installer die Installation als eigener Paketinstaller übernehmen. Öffne die APK, APKS, APKM, XAPK oder ZIP in Sidelo, oder lege Sidelo als Standardinstaller fest, wenn die ROM das zulässt.
+
+Sidelo ist in diesen Fällen nützlich:
+
+- Der eingebaute Installer stürzt ab, stoppt oder öffnet den Installationsbildschirm nicht.
+- Du brauchst einen APK-Installer für Android, der Split-Pakete (APKS, APKM, XAPK) oder APKs in einer ZIP-Datei ohne vorheriges Entpacken öffnen kann.
+- Du möchtest bei einem Installationsfehler eine klarere Meldung sehen, etwa bei einem Parse-Fehler, fehlendem Split, ABI-Konflikt oder Signaturkonflikt.
+
+Sidelo repariert die System-App Package Installer nicht. Android lehnt weiterhin Pakete ab, die beschädigt, unvollständig, mit dem Gerät inkompatibel oder anders signiert sind als ein bereits installiertes Update. Play Protect und OEM-Installationsprüfungen können eine Installation weiterhin blockieren. Privilegierte Optionen wie stille Installation, das Festlegen des Standardinstallers und einige OEM-Kompatibilitätspfade erfordern Shizuku, Root oder Dhizuku.
+
+Ohne privilegierten Autorisierer musst du Sidelo die Berechtigung **Unbekannte Apps installieren** erteilen. Einrichtung und ausführlichere Fehlerhilfe stehen auf der [Sidelo-Website](https://sidelo.tsunstudio.cv/).
 
 ## Dokumentation
 
@@ -92,6 +106,18 @@ PR-Testbuild mit separater App-ID:
 ```
 
 ## Häufige Fragen
+
+### Der Android-Paketinstaller funktioniert nicht. Kann Sidelo helfen?
+
+Ja, wenn der Fehler in der Installer-App selbst liegt: sie stoppt immer wieder, zeigt keinen Bestätigungsbildschirm oder kann das gewählte Paket nicht öffnen. Installiere Sidelo, öffne die APK oder das Split-Paket damit und erteile **Unbekannte Apps installieren**, wenn du Shizuku, Root oder Dhizuku nicht verwendest. Wenn die ROM es zulässt, lege Sidelo mit Shizuku, Root oder Dhizuku über die Statuskarte auf der Startseite als Standardinstaller fest.
+
+Sidelo kann ein fehlerhaftes Paket nicht installierbar machen. Ein Parse-Fehler, ein fehlendes Zertifikat, ein ABI-Konflikt oder ein Signaturkonflikt bedeutet weiterhin, dass die APK oder das Split-Set ersetzt oder zum Gerät passen muss. Ausführlichere Hilfe steht auf der [Sidelo-Website](https://sidelo.tsunstudio.cv/).
+
+### Ich kann keine APK installieren, oder Android sagt, die App wurde nicht installiert
+
+Öffne dieselbe Datei in Sidelo und lies die angezeigte Fehlermeldung. Häufige Ursachen sind eine fehlende Berechtigung **Unbekannte Apps installieren**, wenig Speicher, ein fehlendes Split-APK, eine inkompatible CPU-Architektur oder ein Update mit anderem Zertifikat. Lade das Paket von einer vertrauenswürdigen Quelle erneut herunter, wenn Sidelo meldet, dass die APK ungültig ist oder nicht geparst werden konnte.
+
+Wenn der Stock-Installer selbst defekt ist, ist Sidelo der praktische Ersatz. Wenn Android das Paket selbst ablehnt, zeigt Sidelo diese Ablehnung an und umgeht sie nicht.
 
 ### Wo melde ich Fehler oder stelle Fragen?
 
