@@ -8,13 +8,27 @@
 
 > Install. Manage. Control.
 
-**Sidelo** is a modern, open-source Android package installer supporting APK, APKS, APKM and XAPK files.
+**Sidelo**, also called **Sidelo Installer**, is a modern, open-source Android package installer supporting APK, APKS, APKM and XAPK files. The application id is `io.sidelo.installer`.
 
 Sidelo by TSun Studio replaces limited stock or OEM package installers with a cleaner interface, broader package support, configurable installation profiles, and privileged workflows through Shizuku, Root, Dhizuku, or the system package manager mode.
 
 Documentation: [https://sidelo.tsunstudio.cv/](https://sidelo.tsunstudio.cv/)
 Repository guide: [docs/README.md](README.md)
 Source: [https://github.com/Saeed-io/Sidelo-Installer](https://github.com/Saeed-io/Sidelo-Installer)
+
+## If the Android package installer is not working
+
+If the stock or OEM package installer keeps stopping, an APK will not install, or Android reports that the app was not installed, Sidelo Installer can handle the install as a separate package installer. Open the APK, APKS, APKM, XAPK, or ZIP in Sidelo, or set Sidelo as the default installer when your ROM allows it.
+
+Sidelo is useful in these cases:
+
+- The built-in installer crashes, stops, or never opens the install screen.
+- You need an APK installer for Android that can open split packages (APKS, APKM, XAPK) or APKs inside a ZIP without extracting them first.
+- You want a clearer error when installation fails, such as a parse error, missing split, ABI mismatch, or signature conflict.
+
+Sidelo does not repair the system Package Installer app. Android still rejects packages that are corrupted, incomplete, incompatible with the device, or signed differently from an installed update. Play Protect and OEM install checks can still block an install. Silent install and some OEM compatibility paths require Shizuku, Root, or Dhizuku, unless Sidelo is already running as the system package installer. Locking Sidelo as the default installer from the Home page needs Shizuku, Root, or Dhizuku.
+
+When Sidelo is installed as a user app without a privileged authorizer, grant the **Install unknown apps** permission before installing. That prompt is skipped when Sidelo is already running as the system package installer. For setup steps and fuller troubleshooting, see the [Sidelo website](https://sidelo.tsunstudio.cv/).
 
 ## Highlights
 
@@ -110,6 +124,18 @@ gh release create 1.0.0 \
 You can also upload the same files from the GitHub Releases page.
 
 ## Common Questions
+
+### The Android package installer is not working. Can Sidelo help?
+
+Yes, when the failure is in the installer app itself: it keeps stopping, never shows a confirmation screen, or cannot open the package you selected. Install Sidelo, open the APK or split package with it, and grant **Install unknown apps** if you are not using Shizuku, Root, or Dhizuku. If your ROM allows it, use Shizuku, Root, or Dhizuku to lock Sidelo as the default installer from the Home page status card so later install requests open in Sidelo.
+
+Sidelo cannot make a bad package installable. A parse error, missing certificate, ABI mismatch, or signature conflict still means the APK or split set needs to be replaced or matched to the device. See the [Sidelo website](https://sidelo.tsunstudio.cv/) for fuller troubleshooting.
+
+### I cannot install an APK, or Android says the app was not installed
+
+Open the same file in Sidelo and read the error it reports. Common causes include missing **Install unknown apps** permission, low storage, a missing split APK, an incompatible CPU architecture, or an update signed with a different certificate. Re-download the package from a trusted source if Sidelo reports that the APK is invalid or failed to parse.
+
+If the stock installer is the part that is broken, using Sidelo as the installer is the practical workaround. If the package itself is rejected by Android, Sidelo will show that rejection rather than override it.
 
 ### Where should I report bugs or ask questions?
 

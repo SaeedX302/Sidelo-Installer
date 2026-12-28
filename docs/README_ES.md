@@ -13,9 +13,23 @@
 
 ¿Buscas un mejor instalador de aplicaciones? Prueba **Sidelo**.
 
-Sidelo es un instalador moderno de paquetes Android.
+**Sidelo**, también llamado **Sidelo Installer**, es un instalador moderno de paquetes Android para archivos APK, APKS, APKM y XAPK. El identificador de la aplicación es `io.sidelo.installer`.
 
 Está diseñado para reemplazar instaladores stock u OEM limitados con una interfaz más clara, soporte de paquetes más amplio, perfiles de instalación configurables y flujos privilegiados mediante Shizuku, Root, Dhizuku o el modo de instalador del sistema.
+
+## Si el instalador de paquetes de Android no funciona
+
+Si el instalador stock u OEM se detiene una y otra vez, un APK no se instala o Android indica que la aplicación no se instaló, Sidelo Installer puede encargarse de la instalación como instalador de paquetes independiente. Abre el APK, APKS, APKM, XAPK o ZIP en Sidelo, o establece Sidelo como instalador predeterminado cuando la ROM lo permita.
+
+Sidelo resulta útil en estos casos:
+
+- El instalador integrado se cierra, se detiene o no abre la pantalla de instalación.
+- Necesitas un instalador de APK para Android que pueda abrir paquetes divididos (APKS, APKM, XAPK) o APK dentro de un ZIP sin extraerlos primero.
+- Quieres un error más claro cuando falla la instalación, por ejemplo un error de análisis, un split ausente, una incompatibilidad de ABI o un conflicto de firma.
+
+Sidelo no repara la aplicación Package Installer del sistema. Android sigue rechazando paquetes corruptos, incompletos, incompatibles con el dispositivo o firmados de forma distinta a una actualización ya instalada. Play Protect y las comprobaciones de instalación del OEM todavía pueden bloquear una instalación. La instalación silenciosa y algunas rutas de compatibilidad OEM requieren Shizuku, Root o Dhizuku, salvo que Sidelo ya esté funcionando como instalador de paquetes del sistema. Fijar Sidelo como instalador predeterminado desde la pantalla principal requiere Shizuku, Root o Dhizuku.
+
+Cuando Sidelo está instalado como aplicación de usuario sin un autorizador privilegiado, concede el permiso **Instalar aplicaciones desconocidas** antes de instalar. Ese aviso se omite cuando Sidelo ya funciona como instalador de paquetes del sistema. Los pasos de configuración y una ayuda más completa están en el [sitio de Sidelo](https://sidelo.tsunstudio.cv/).
 
 ## Documentación
 
@@ -92,6 +106,18 @@ Para una compilación de prueba estilo PR con un identificador de aplicación se
 ```
 
 ## Preguntas comunes
+
+### El instalador de paquetes de Android no funciona. ¿Puede ayudar Sidelo?
+
+Sí, cuando el fallo está en la propia aplicación instaladora: se detiene, no muestra la pantalla de confirmación o no puede abrir el paquete seleccionado. Instala Sidelo, abre el APK o el paquete dividido con él y concede **Instalar aplicaciones desconocidas** si no usas Shizuku, Root o Dhizuku. Si la ROM lo permite, usa Shizuku, Root o Dhizuku para fijar Sidelo como instalador predeterminado desde la tarjeta de estado de la pantalla principal.
+
+Sidelo no puede hacer instalable un paquete defectuoso. Un error de análisis, un certificado ausente, una incompatibilidad de ABI o un conflicto de firma sigue significando que hay que sustituir el APK o el conjunto de splits, o usar una versión adecuada para el dispositivo. La ayuda más completa está en el [sitio de Sidelo](https://sidelo.tsunstudio.cv/).
+
+### No puedo instalar un APK, o Android dice que la aplicación no se instaló
+
+Abre el mismo archivo en Sidelo y lee el error que muestra. Las causas habituales incluyen la falta del permiso **Instalar aplicaciones desconocidas**, poco almacenamiento, un APK dividido ausente, una arquitectura de CPU incompatible o una actualización firmada con otro certificado. Vuelve a descargar el paquete desde una fuente de confianza si Sidelo indica que el APK no es válido o no se pudo analizar.
+
+Si el instalador stock es la parte que falla, usar Sidelo como instalador es la alternativa práctica. Si Android rechaza el paquete en sí, Sidelo muestra ese rechazo y no lo anula.
 
 ### ¿Dónde debo reportar errores o hacer preguntas?
 
