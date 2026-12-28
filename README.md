@@ -10,6 +10,6 @@ If the built-in Android package installer is not working — it keeps stopping, 
 
 Download Sidelo from [GitHub Releases](https://github.com/Saeed-io/Sidelo-Installer/releases). Setup notes, feature details, and install-failure help are on the [Sidelo website](https://sidelo.tsunstudio.cv/). The full repository guide is in [docs/README.md](docs/README.md).
 
-Without Shizuku, Root, or Dhizuku, Android still requires the **Install unknown apps** permission. Locking Sidelo as the default installer, silent installs, and some OEM compatibility paths need a privileged authorizer.
+When Sidelo is installed as a user app without Shizuku, Root, or Dhizuku, Android still requires the **Install unknown apps** permission. Locking Sidelo as the default installer from the Home page needs Shizuku, Root, or Dhizuku. Silent installs and some OEM compatibility paths need a privileged authorizer, unless Sidelo is already running as the system package installer.
 
 Licensed under [GPL-3.0](LICENSE).

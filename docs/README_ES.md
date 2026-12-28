@@ -27,9 +27,9 @@ Sidelo resulta útil en estos casos:
 - Necesitas un instalador de APK para Android que pueda abrir paquetes divididos (APKS, APKM, XAPK) o APK dentro de un ZIP sin extraerlos primero.
 - Quieres un error más claro cuando falla la instalación, por ejemplo un error de análisis, un split ausente, una incompatibilidad de ABI o un conflicto de firma.
 
-Sidelo no repara la aplicación Package Installer del sistema. Android sigue rechazando paquetes corruptos, incompletos, incompatibles con el dispositivo o firmados de forma distinta a una actualización ya instalada. Play Protect y las comprobaciones de instalación del OEM todavía pueden bloquear una instalación. Las opciones privilegiadas, como la instalación silenciosa, el bloqueo del instalador predeterminado y algunas rutas de compatibilidad OEM, requieren Shizuku, Root o Dhizuku.
+Sidelo no repara la aplicación Package Installer del sistema. Android sigue rechazando paquetes corruptos, incompletos, incompatibles con el dispositivo o firmados de forma distinta a una actualización ya instalada. Play Protect y las comprobaciones de instalación del OEM todavía pueden bloquear una instalación. La instalación silenciosa y algunas rutas de compatibilidad OEM requieren Shizuku, Root o Dhizuku, salvo que Sidelo ya esté funcionando como instalador de paquetes del sistema. Fijar Sidelo como instalador predeterminado desde la pantalla principal requiere Shizuku, Root o Dhizuku.
 
-Sin un autorizador privilegiado, concede a Sidelo el permiso **Instalar aplicaciones desconocidas** antes de instalar. Los pasos de configuración y una ayuda más completa están en el [sitio de Sidelo](https://sidelo.tsunstudio.cv/).
+Cuando Sidelo está instalado como aplicación de usuario sin un autorizador privilegiado, concede el permiso **Instalar aplicaciones desconocidas** antes de instalar. Ese aviso se omite cuando Sidelo ya funciona como instalador de paquetes del sistema. Los pasos de configuración y una ayuda más completa están en el [sitio de Sidelo](https://sidelo.tsunstudio.cv/).
 
 ## Documentación
 

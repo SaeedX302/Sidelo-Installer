@@ -27,9 +27,9 @@ Sidelo 适用于这些情况：
 - 需要能直接安装分包（APKS、APKM、XAPK）或 ZIP 内 APK 的 Android 安装器。
 - 安装失败时需要更明确的错误说明，例如解析失败、缺少分包、ABI 不匹配或签名冲突。
 
-Sidelo 不会修复系统自带的 Package Installer 应用。损坏、不完整、与设备不兼容，或与已安装应用签名不一致的安装包，仍会被 Android 拒绝。Play Protect 和 OEM 安装检查仍可能拦截安装。静默安装、锁定默认安装器以及部分 OEM 兼容路径需要 Shizuku、Root 或 Dhizuku。
+Sidelo 不会修复系统自带的 Package Installer 应用。损坏、不完整、与设备不兼容，或与已安装应用签名不一致的安装包，仍会被 Android 拒绝。Play Protect 和 OEM 安装检查仍可能拦截安装。静默安装以及部分 OEM 兼容路径需要 Shizuku、Root 或 Dhizuku，除非 Sidelo 已经作为系统包管理器运行。在首页锁定 Sidelo 为默认安装器需要 Shizuku、Root 或 Dhizuku。
 
-未使用特权授权时，请先授予 Sidelo **安装未知应用**权限。更完整的设置说明和故障排查见 [Sidelo 网站](https://sidelo.tsunstudio.cv/)。
+当 Sidelo 作为普通用户应用安装、且未使用特权授权时，请先授予 **安装未知应用** 权限。若 Sidelo 已经作为系统包管理器运行，则不会出现该授权提示。更完整的设置说明和故障排查见 [Sidelo 网站](https://sidelo.tsunstudio.cv/)。
 
 ## 文档
 

@@ -26,9 +26,9 @@ Sidelo is useful in these cases:
 - You need an APK installer for Android that can open split packages (APKS, APKM, XAPK) or APKs inside a ZIP without extracting them first.
 - You want a clearer error when installation fails, such as a parse error, missing split, ABI mismatch, or signature conflict.
 
-Sidelo does not repair the system Package Installer app. Android still rejects packages that are corrupted, incomplete, incompatible with the device, or signed differently from an installed update. Play Protect and OEM install checks can still block an install. Privileged options such as silent install, default-installer locking, and some OEM compatibility paths require Shizuku, Root, or Dhizuku as described below.
+Sidelo does not repair the system Package Installer app. Android still rejects packages that are corrupted, incomplete, incompatible with the device, or signed differently from an installed update. Play Protect and OEM install checks can still block an install. Silent install and some OEM compatibility paths require Shizuku, Root, or Dhizuku, unless Sidelo is already running as the system package installer. Locking Sidelo as the default installer from the Home page needs Shizuku, Root, or Dhizuku.
 
-Without a privileged authorizer, grant Sidelo the **Install unknown apps** permission before installing. For setup steps and fuller troubleshooting, see the [Sidelo website](https://sidelo.tsunstudio.cv/).
+When Sidelo is installed as a user app without a privileged authorizer, grant the **Install unknown apps** permission before installing. That prompt is skipped when Sidelo is already running as the system package installer. For setup steps and fuller troubleshooting, see the [Sidelo website](https://sidelo.tsunstudio.cv/).
 
 ## Highlights
 
